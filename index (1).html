@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Запись на практические работы</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#6b7280;--line:#e3e6ee;--acc:#3b5bdb;--acc-t:#fff;--soft:#eef1ff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--text:#eceef5;--muted:#9aa1b2;--line:#2c3040;--acc:#7c93ff;--acc-t:#10131c;--soft:#252a3d;--bad:#ff9b92;--badbg:#3a2222;--ok:#7ddba3;--okbg:#1f3328}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h2{font-size:1rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.num{padding:8px 0;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.num.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
+.tab.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px}
+.st{padding:6px 12px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:.9rem}
+.st.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
+.slot{padding:6px 0;border:1px solid var(--line);background:var(--card);border-radius:8px;line-height:1.2}
+.slot small{display:block;font-size:.68rem;color:var(--muted)}
+.slot.taken{background:var(--badbg);border-color:transparent;color:var(--bad);cursor:not-allowed}
+.slot.taken small{color:var(--bad)}
+.slot.mine{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.slot.mine small{color:var(--ok)}
+.msg{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.95rem}
+.hint{color:var(--muted);text-align:center;padding:24px 0}
+.muted{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Запись на практические работы</h1>
+  <p class="sub">Выберите номер задания, предмет, практическую и свою очередь выступления.</p>
+
+  <div class="msg" id="cfgMsg" hidden></div>
+
+  <section class="card">
+    <h2>1. Номер задания (1–40)</h2>
+    <div class="grid" id="nums"></div>
+  </section>
+
+  <section class="card" id="work" hidden>
+    <h2>2. Предмет и практическая</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="subtabs" id="subtabs"></div>
+  </section>
+
+  <section class="card" id="slotsCard" hidden>
+    <h2 id="slotsTitle"></h2>
+    <p class="muted">Каждую очередь на одной практической может занять только один человек. Красные номера уже заняты.</p>
+    <div class="msg" id="msg" hidden></div>
+    <div class="grid" id="slots"></div>
+  </section>
+  <div class="hint" id="hint">Сначала выберите номер задания.</div>
+</main>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore, collection, query, where, onSnapshot, doc, runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// ===== Настройки Firebase =====
+const firebaseConfig = {
+  apiKey: "AIzaSyCXmZblCuNM3HCztn1n4S8D45ONqvE6uKs",
+  authDomain: "praktiki-4f736.firebaseapp.com",
+  projectId: "praktiki-4f736",
+  storageBucket: "praktiki-4f736.firebasestorage.app",
+  messagingSenderId: "695476848778",
+  appId: "1:695476848778:web:b0baa967aed738345dc573"
+};
+// =================================================================
+
+const SUBJECTS = [
+  {id:"management", name:"Менеджмент", count:11},
+  {id:"economics",  name:"Экономика",  count:14}
+];
+const MAX_ORDER = 40;
+
+const state = {num:null, subj:SUBJECTS[0].id, prac:1};
+try { const s = parseInt(localStorage.getItem("variantNum"),10); if (s>=1 && s<=40) state.num = s; } catch(e){}
+
+let db = null, unsub = null, slots = {}, busy = false, msg = "", subKey = null;
+
+const configured = firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf("ВСТАВЬТЕ") !== 0;
+if (configured) { db = getFirestore(initializeApp(firebaseConfig)); }
+else {
+  const c = document.getElementById("cfgMsg");
+  c.textContent = "Сайт ещё не подключён к базе данных: вставьте настройки Firebase в файл index.html.";
+  c.hidden = false;
+}
+
+function el(tag, cls, text, on){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  if (on) e.onclick = on;
+  return e;
+}
+const subjName = () => SUBJECTS.find(s => s.id === state.subj);
+const slotId = o => state.subj + "_" + state.prac + "_" + o;
+const lockId = () => state.subj + "_" + state.prac + "_n" + state.num;
+
+function subscribe(){
+  if (unsub){ unsub(); unsub = null; }
+  slots = {};
+  if (!db){ renderSlots(); return; }
+  const q = query(collection(db,"slots"), where("subj","==",state.subj), where("prac","==",state.prac));
+  unsub = onSnapshot(q, snap => {
+    const o = {};
+    snap.forEach(d => { const x = d.data(); o[x.order] = x; });
+    slots = o; renderSlots();
+  }, e => { msg = "Ошибка загрузки (" + (e.code || "?") + ")"; renderSlots(); });
+}
+
+async function claim(o){
+  if (busy) return;
+  if (!db){ msg = "Сайт не подключён к базе данных."; renderSlots(); return; }
+  busy = true; msg = ""; renderSlots();
+  try{
+    await runTransaction(db, async tx => {
+      const sRef = doc(db,"slots",slotId(o));
+      const lRef = doc(db,"locks",lockId());
+      const s = await tx.get(sRef);
+      const l = await tx.get(lRef);
+      if (s.exists()) throw new Error("taken");
+      if (l.exists()) throw new Error("has:" + l.data().order);
+      tx.set(sRef, {subj:state.subj, prac:state.prac, order:o, num:state.num});
+      tx.set(lRef, {order:o});
+    });
+    msg = "Готово! Вы рассказываете №" + o + " (номер задания " + state.num + ").";
+  }catch(e){
+    const m = String(e && e.message || "");
+    if (m === "taken") msg = "Очередь №" + o + " уже занята другим человеком.";
+    else if (m.indexOf("has:") === 0) msg = "Номер задания " + state.num + " уже занял очередь №" + m.slice(4) + " на этой практической. Сначала освободите её.";
+    else msg = "Не удалось записаться (" + (e && e.code || "ошибка") + ").";
+  }finally{ busy = false; renderSlots(); }
+}
+
+async function release(o){
+  if (busy) return;
+  if (!confirm("Освободить очередь №" + o + "?")) return;
+  busy = true;
+  try{
+    await runTransaction(db, async tx => {
+      tx.delete(doc(db,"slots",slotId(o)));
+      tx.delete(doc(db,"locks",lockId()));
+    });
+    msg = "Очередь №" + o + " освобождена.";
+  }catch(e){ msg = "Не удалось освободить (" + (e && e.code || "ошибка") + ")."; }
+  finally{ busy = false; renderSlots(); }
+}
+
+function renderSlots(){
+  const card = document.getElementById("slotsCard");
+  const box = document.getElementById("slots");
+  const mb = document.getElementById("msg");
+  if (!state.num){ card.hidden = true; return; }
+  card.hidden = false;
+  document.getElementById("slotsTitle").textContent = "3. Очередь выступления — " + subjName().name + ", практическая " + state.prac;
+  mb.textContent = msg; mb.hidden = !msg;
+  box.innerHTML = "";
+  for (let o=1; o<=MAX_ORDER; o++){
+    const x = slots[o];
+    let cls = "slot", dis = false, sm = "";
+    if (x){
+      if (x.num === state.num){ cls += " mine"; sm = "ваш"; }
+      else { cls += " taken"; dis = true; sm = "№" + x.num; }
+    }
+    const b = el("button", cls, null, () => { (slots[o] && slots[o].num === state.num) ? release(o) : claim(o); });
+    b.disabled = dis;
+    b.appendChild(document.createTextNode(String(o)));
+    if (sm) b.appendChild(el("small", null, sm));
+    box.appendChild(b);
+  }
+}
+
+function render(){
+  const nums = document.getElementById("nums"); nums.innerHTML = "";
+  for (let i=1;i<=40;i++){
+    nums.appendChild(el("button","num"+(state.num===i?" on":""),i,() => {
+      state.num = i; msg = "";
+      try{ localStorage.setItem("variantNum", i); }catch(e){}
+      render();
+    }));
+  }
+  const work = document.getElementById("work");
+  const hint = document.getElementById("hint");
+  if (!state.num){ work.hidden = true; hint.hidden = false; renderSlots(); return; }
+  work.hidden = false; hint.hidden = true;
+
+  const tabs = document.getElementById("tabs"); tabs.innerHTML = "";
+  SUBJECTS.forEach(s => {
+    tabs.appendChild(el("button","tab"+(state.subj===s.id?" on":""),s.name,() => {
+      state.subj = s.id; state.prac = 1; msg = ""; render();
+    }));
+  });
+  const st = document.getElementById("subtabs"); st.innerHTML = "";
+  for (let k=1;k<=subjName().count;k++){
+    st.appendChild(el("button","st"+(state.prac===k?" on":""),"Практическая "+k,() => {
+      state.prac = k; msg = ""; render();
+    }));
+  }
+  const key = state.subj + "_" + state.prac;
+  if (key !== subKey){ subKey = key; subscribe(); } else { renderSlots(); }
+}
+render();
+</script>
+</body>
+</html>
