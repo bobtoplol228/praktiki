@@ -3,70 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
 <title>Запись на практические работы</title>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#6b7280;--line:#e3e6ee;--acc:#3b5bdb;--acc-t:#fff;--soft:#eef1ff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--text:#eceef5;--muted:#9aa1b2;--line:#2c3040;--acc:#7c93ff;--acc-t:#10131c;--soft:#252a3d;--bad:#ff9b92;--badbg:#3a2222;--ok:#7ddba3;--okbg:#1f3328}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:1.5rem;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 .card h2{font-size:1rem;margin:0 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 button{font:inherit;color:inherit;cursor:pointer}
+input[type=text]{width:100%;padding:12px 14px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+input[type=text]:focus{outline:2px solid var(--acc);border-color:transparent}
 .num{padding:8px 0;border:1px solid var(--line);background:var(--card);border-radius:8px}
 .num.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:600}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tab{flex:1;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab{flex:1;min-width:140px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
 .tab.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
 .subtabs{display:flex;flex-wrap:wrap;gap:6px}
 .st{padding:6px 12px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:.9rem}
 .st.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
-.slot{padding:6px 0;border:1px solid var(--line);background:var(--card);border-radius:8px;line-height:1.2}
-.slot small{display:block;font-size:.68rem;color:var(--muted)}
+.slot{padding:6px 4px;border:1px solid var(--line);background:var(--card);border-radius:8px;line-height:1.2;min-height:54px;overflow:hidden}
+.slot .n{display:block;font-weight:600}
+.slot small{display:block;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.taken{background:var(--badbg);border-color:transparent;color:var(--bad);cursor:not-allowed}
 .slot.taken small{color:var(--bad)}
-.slot.mine{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.slot.mine{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .slot.mine small{color:var(--ok)}
 .msg{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.95rem}
-.hint{color:var(--muted);text-align:center;padding:24px 0}
 .muted{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.mine-box{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.mine-box p{margin:0 0 8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 14px;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.btn.pri{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
+.btn.dng{color:var(--bad);border-color:var(--bad)}
+.row{display:flex;gap:8px;align-items:stretch}
+.row .btn{white-space:nowrap;padding:0 16px}
+.err{color:var(--bad)}
+input[type=text]:disabled{opacity:.8}
+.hint{color:var(--muted);text-align:center;padding:16px 0}
 </style>
 </head>
 <body>
 <main>
   <h1>Запись на практические работы</h1>
-  <p class="sub">Выберите номер задания, предмет, практическую и свою очередь выступления.</p>
+  <p class="sub">Введите фамилию и нажмите «Подтвердить», затем выберите предмет, практическую, номер задания и очередь выступления.</p>
 
   <div class="msg" id="cfgMsg" hidden></div>
 
   <section class="card">
-    <h2>1. Номер задания (1–40)</h2>
-    <div class="grid" id="nums"></div>
+    <h2>1. Ваша фамилия</h2>
+    <div class="row">
+      <input type="text" id="surname" maxlength="40" placeholder="Например: Иванов" autocomplete="family-name">
+      <button class="btn pri" id="confirmBtn" type="button">Подтвердить</button>
+    </div>
+    <p class="muted err" id="surErr" style="margin-top:8px" hidden>Введите фамилию.</p>
+    <p class="muted" style="margin-top:8px">Без подтверждения фамилии дальше выбирать нельзя. Менять свою запись сможет только человек, который введёт ту же фамилию.</p>
   </section>
 
-  <section class="card" id="work" hidden>
-    <h2>2. Предмет и практическая</h2>
-    <div class="tabs" id="tabs"></div>
-    <div class="subtabs" id="subtabs"></div>
-  </section>
+  <div id="rest" hidden>
+    <section class="card">
+      <h2>2. Предмет и практическая</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="subtabs" id="subtabs"></div>
+    </section>
 
-  <section class="card" id="slotsCard" hidden>
-    <h2 id="slotsTitle"></h2>
-    <p class="muted">Каждую очередь на одной практической может занять только один человек. Красные номера уже заняты.</p>
-    <div class="msg" id="msg" hidden></div>
-    <div class="grid" id="slots"></div>
-  </section>
-  <div class="hint" id="hint">Сначала выберите номер задания.</div>
+    <section class="card">
+      <h2>3. Номер задания (1–40)</h2>
+      <div class="grid" id="tasks"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="slotsTitle"></h2>
+      <p class="muted">Каждую очередь может занять только один человек. Красные уже заняты. Под номером написаны фамилия и номер задачи.</p>
+      <div class="msg" id="msg" hidden></div>
+      <div class="mine-box" id="mineBox"></div>
+      <div class="grid wide" id="slots"></div>
+    </section>
+  </div>
+  <div class="hint" id="hint">Сначала введите фамилию и нажмите «Подтвердить».</div>
 </main>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore, collection, query, where, onSnapshot, doc, runTransaction} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const FB_APP = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+const FB_FS = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+let db = null, collection, query, where, onSnapshot, doc, runTransaction;
 
-// ===== Настройки Firebase =====
+function setStatus(t){
+  const c = document.getElementById("cfgMsg");
+  c.textContent = t; c.hidden = !t;
+}
+window.addEventListener("error", e => setStatus("Ошибка на странице: " + (e.message || "неизвестная")));
+window.addEventListener("unhandledrejection", e => setStatus("Ошибка: " + ((e.reason && e.reason.message) || e.reason)));
+
 const firebaseConfig = {
   apiKey: "AIzaSyCXmZblCuNM3HCztn1n4S8D45ONqvE6uKs",
   authDomain: "praktiki-4f736.firebaseapp.com",
@@ -75,26 +110,26 @@ const firebaseConfig = {
   messagingSenderId: "695476848778",
   appId: "1:695476848778:web:b0baa967aed738345dc573"
 };
-// =================================================================
 
 const SUBJECTS = [
-  {id:"management", name:"Менеджмент", count:11},
-  {id:"economics",  name:"Экономика",  count:14}
+  {id:"economics", name:"Экономика", count:19},
+  {id:"macro", name:"Макро-микро экономика", count:15}
 ];
+const MAX_TASK = 40;
 const MAX_ORDER = 40;
 
-const state = {num:null, subj:SUBJECTS[0].id, prac:1};
-try { const s = parseInt(localStorage.getItem("variantNum"),10); if (s>=1 && s<=40) state.num = s; } catch(e){}
+const state = {surname:"", confirmed:false, subj:SUBJECTS[0].id, prac:1, task:null};
+try { state.surname = clean0(localStorage.getItem("surname") || ""); state.confirmed = state.surname.length >= 1; } catch(e){}
+function clean0(s){ return s.trim().replace(/\s+/g, " "); }
 
-let db = null, unsub = null, slots = {}, busy = false, msg = "", subKey = null;
+let unsub = null, slots = {}, busy = false, msg = "", subKey = null;
 
-const configured = firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf("ВСТАВЬТЕ") !== 0;
-if (configured) { db = getFirestore(initializeApp(firebaseConfig)); }
-else {
-  const c = document.getElementById("cfgMsg");
-  c.textContent = "Сайт ещё не подключён к базе данных: вставьте настройки Firebase в файл index.html.";
-  c.hidden = false;
-}
+const clean = s => s.trim().replace(/\s+/g, " ");
+const valid = () => state.confirmed && clean(state.surname).length >= 1;
+const ownerKey = () => clean(state.surname).toLowerCase().replace(/ё/g,"е").replace(/[\/.\s]+/g,"_");
+const subjObj = () => SUBJECTS.find(s => s.id === state.subj);
+const slotId = o => state.subj + "_" + state.prac + "_" + o;
+const lockId = () => state.subj + "_" + state.prac + "_" + ownerKey();
 
 function el(tag, cls, text, on){
   const e = document.createElement(tag);
@@ -103,15 +138,17 @@ function el(tag, cls, text, on){
   if (on) e.onclick = on;
   return e;
 }
-const subjName = () => SUBJECTS.find(s => s.id === state.subj);
-const slotId = o => state.subj + "_" + state.prac + "_" + o;
-const lockId = () => state.subj + "_" + state.prac + "_n" + state.num;
+function mineSlot(){
+  const k = ownerKey();
+  for (const o in slots){ if (slots[o].owner === k) return slots[o]; }
+  return null;
+}
 
 function subscribe(){
   if (unsub){ unsub(); unsub = null; }
   slots = {};
-  if (!db){ renderSlots(); return; }
-  const q = query(collection(db,"slots"), where("subj","==",state.subj), where("prac","==",state.prac));
+  if (!db) return;
+  const q = query(collection(db,"queue"), where("subj","==",state.subj), where("prac","==",state.prac));
   unsub = onSnapshot(q, snap => {
     const o = {};
     snap.forEach(d => { const x = d.data(); o[x.order] = x; });
@@ -119,98 +156,168 @@ function subscribe(){
   }, e => { msg = "Ошибка загрузки (" + (e.code || "?") + ")"; renderSlots(); });
 }
 
-async function claim(o){
+async function run(fn, okText){
   if (busy) return;
-  if (!db){ msg = "Сайт не подключён к базе данных."; renderSlots(); return; }
+  if (!db){ msg = "Нет связи с базой данных. Обновите страницу."; renderSlots(); return; }
   busy = true; msg = ""; renderSlots();
-  try{
-    await runTransaction(db, async tx => {
-      const sRef = doc(db,"slots",slotId(o));
-      const lRef = doc(db,"locks",lockId());
-      const s = await tx.get(sRef);
-      const l = await tx.get(lRef);
-      if (s.exists()) throw new Error("taken");
-      if (l.exists()) throw new Error("has:" + l.data().order);
-      tx.set(sRef, {subj:state.subj, prac:state.prac, order:o, num:state.num});
-      tx.set(lRef, {order:o});
-    });
-    msg = "Готово! Вы рассказываете №" + o + " (номер задания " + state.num + ").";
-  }catch(e){
+  try{ await fn(); msg = okText; }
+  catch(e){
     const m = String(e && e.message || "");
-    if (m === "taken") msg = "Очередь №" + o + " уже занята другим человеком.";
-    else if (m.indexOf("has:") === 0) msg = "Номер задания " + state.num + " уже занял очередь №" + m.slice(4) + " на этой практической. Сначала освободите её.";
-    else msg = "Не удалось записаться (" + (e && e.code || "ошибка") + ").";
+    if (m === "taken") msg = "Эта очередь уже занята другим человеком.";
+    else if (m === "notmine") msg = "Это не ваша запись: менять её можно только под той же фамилией.";
+    else msg = "Не удалось выполнить (" + (e && e.code || "ошибка") + ").";
   }finally{ busy = false; renderSlots(); }
 }
 
-async function release(o){
-  if (busy) return;
-  if (!confirm("Освободить очередь №" + o + "?")) return;
-  busy = true;
-  try{
+function claim(o){
+  if (!state.task){ msg = "Сначала выберите номер задания (шаг 3)."; renderSlots(); return; }
+  const had = mineSlot();
+  if (had && had.order === o){ msg = "Это уже ваша очередь."; renderSlots(); return; }
+  if (had && !confirm("У вас уже есть очередь №" + had.order + ". Перенести запись на №" + o + "?")) return;
+  run(async () => {
     await runTransaction(db, async tx => {
-      tx.delete(doc(db,"slots",slotId(o)));
-      tx.delete(doc(db,"locks",lockId()));
+      const sRef = doc(db,"queue",slotId(o));
+      const lRef = doc(db,"queue_locks",lockId());
+      const s = await tx.get(sRef);
+      const l = await tx.get(lRef);
+      if (s.exists()) throw new Error("taken");
+      if (l.exists()) tx.delete(doc(db,"queue",slotId(l.data().order)));
+      tx.set(sRef, {subj:state.subj, prac:state.prac, order:o, owner:ownerKey(), name:clean(state.surname), task:state.task});
+      tx.set(lRef, {order:o});
     });
-    msg = "Очередь №" + o + " освобождена.";
-  }catch(e){ msg = "Не удалось освободить (" + (e && e.code || "ошибка") + ")."; }
-  finally{ busy = false; renderSlots(); }
+  }, had ? "Готово: запись перенесена на очередь №" + o + " (задача №" + state.task + ")." : "Готово: очередь №" + o + ", задача №" + state.task + ".");
+}
+
+function changeTask(){
+  const m = mineSlot();
+  if (!m || !state.task) return;
+  run(async () => {
+    await runTransaction(db, async tx => {
+      const sRef = doc(db,"queue",slotId(m.order));
+      const s = await tx.get(sRef);
+      if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
+      tx.update(sRef, {task:state.task});
+    });
+  }, "Готово: номер задачи изменён на №" + state.task + ".");
+}
+
+function release(){
+  const m = mineSlot();
+  if (!m || !confirm("Освободить очередь №" + m.order + "?")) return;
+  run(async () => {
+    await runTransaction(db, async tx => {
+      const sRef = doc(db,"queue",slotId(m.order));
+      const s = await tx.get(sRef);
+      if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
+      tx.delete(sRef);
+      tx.delete(doc(db,"queue_locks",lockId()));
+    });
+  }, "Очередь №" + m.order + " освобождена.");
 }
 
 function renderSlots(){
-  const card = document.getElementById("slotsCard");
-  const box = document.getElementById("slots");
+  document.getElementById("slotsTitle").textContent = "4. Очередь выступления — " + subjObj().name + ", практическая " + state.prac;
   const mb = document.getElementById("msg");
-  if (!state.num){ card.hidden = true; return; }
-  card.hidden = false;
-  document.getElementById("slotsTitle").textContent = "3. Очередь выступления — " + subjName().name + ", практическая " + state.prac;
   mb.textContent = msg; mb.hidden = !msg;
+
+  const box = document.getElementById("mineBox");
   box.innerHTML = "";
+  const m = mineSlot();
+  if (m){
+    box.appendChild(el("p", null, "Ваша запись: очередь №" + m.order + ", задача №" + m.task + "."));
+    const bt = el("div","btns");
+    if (state.task && state.task !== m.task) bt.appendChild(el("button","btn pri","Сменить задачу на №" + state.task, changeTask));
+    bt.appendChild(el("button","btn dng","Освободить очередь", release));
+    box.appendChild(bt);
+    box.appendChild(el("p","muted","Чтобы перенести запись, выберите другую свободную очередь.")).style.marginTop = "8px";
+  } else {
+    box.appendChild(el("p", null, "У вас пока нет очереди на этой практической."));
+  }
+
+  const grid = document.getElementById("slots");
+  grid.innerHTML = "";
+  const k = ownerKey();
   for (let o=1; o<=MAX_ORDER; o++){
     const x = slots[o];
-    let cls = "slot", dis = false, sm = "";
+    let cls = "slot", dis = false;
+    if (x){ if (x.owner === k) cls += " mine"; else { cls += " taken"; dis = true; } }
+    const b = el("button", cls, null, () => claim(o));
+    b.disabled = dis || busy;
+    b.appendChild(el("span","n",String(o)));
     if (x){
-      if (x.num === state.num){ cls += " mine"; sm = "ваш"; }
-      else { cls += " taken"; dis = true; sm = "№" + x.num; }
+      b.appendChild(el("small",null,x.name));
+      b.appendChild(el("small",null,"задача №" + x.task));
     }
-    const b = el("button", cls, null, () => { (slots[o] && slots[o].num === state.num) ? release(o) : claim(o); });
-    b.disabled = dis;
-    b.appendChild(document.createTextNode(String(o)));
-    if (sm) b.appendChild(el("small", null, sm));
-    box.appendChild(b);
+    grid.appendChild(b);
   }
 }
 
 function render(){
-  const nums = document.getElementById("nums"); nums.innerHTML = "";
-  for (let i=1;i<=40;i++){
-    nums.appendChild(el("button","num"+(state.num===i?" on":""),i,() => {
-      state.num = i; msg = "";
-      try{ localStorage.setItem("variantNum", i); }catch(e){}
-      render();
-    }));
-  }
-  const work = document.getElementById("work");
-  const hint = document.getElementById("hint");
-  if (!state.num){ work.hidden = true; hint.hidden = false; renderSlots(); return; }
-  work.hidden = false; hint.hidden = true;
+  const ok = valid();
+  document.getElementById("rest").hidden = !ok;
+  document.getElementById("hint").hidden = ok;
+  if (!ok){ return; }
 
   const tabs = document.getElementById("tabs"); tabs.innerHTML = "";
   SUBJECTS.forEach(s => {
-    tabs.appendChild(el("button","tab"+(state.subj===s.id?" on":""),s.name,() => {
+    tabs.appendChild(el("button","tab"+(state.subj===s.id?" on":""), s.name + " (" + s.count + " практ.)", () => {
       state.subj = s.id; state.prac = 1; msg = ""; render();
     }));
   });
   const st = document.getElementById("subtabs"); st.innerHTML = "";
-  for (let k=1;k<=subjName().count;k++){
+  for (let k=1;k<=subjObj().count;k++){
     st.appendChild(el("button","st"+(state.prac===k?" on":""),"Практическая "+k,() => {
       state.prac = k; msg = ""; render();
     }));
   }
+  const tg = document.getElementById("tasks"); tg.innerHTML = "";
+  for (let t=1;t<=MAX_TASK;t++){
+    tg.appendChild(el("button","num"+(state.task===t?" on":""),t,() => { state.task = t; msg = ""; render(); }));
+  }
   const key = state.subj + "_" + state.prac;
-  if (key !== subKey){ subKey = key; subscribe(); } else { renderSlots(); }
+  if (key !== subKey){ subKey = key; subscribe(); }
+  renderSlots();
 }
+
+const inp = document.getElementById("surname");
+const btn = document.getElementById("confirmBtn");
+const err = document.getElementById("surErr");
+function lockUi(){
+  inp.disabled = state.confirmed;
+  btn.textContent = state.confirmed ? "Изменить" : "Подтвердить";
+}
+function onConfirm(){
+  if (state.confirmed){
+    state.confirmed = false; msg = ""; lockUi(); inp.focus(); render(); return;
+  }
+  const v = clean(inp.value);
+  if (v.length < 1){ err.hidden = false; return; }
+  err.hidden = true;
+  state.surname = v; state.confirmed = true; inp.value = v; msg = "";
+  try{ localStorage.setItem("surname", v); }catch(e){}
+  lockUi(); render();
+}
+inp.value = state.surname;
+inp.addEventListener("input", () => { err.hidden = true; });
+inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); onConfirm(); } });
+btn.addEventListener("click", onConfirm);
+lockUi();
 render();
+
+async function initFb(){
+  setStatus("Подключение к базе данных…");
+  try{
+    const A = await import(FB_APP);
+    const F = await import(FB_FS);
+    ({collection, query, where, onSnapshot, doc, runTransaction} = F);
+    db = F.getFirestore(A.initializeApp(firebaseConfig));
+    setStatus("");
+    subKey = null; render();
+  }catch(e){
+    setStatus("Не удалось подключиться к базе данных (" + ((e && e.message) || e) + "). Проверьте интернет и обновите страницу.");
+  }
+}
+initFb();
 </script>
 </body>
 </html>
