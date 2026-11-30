@@ -22,6 +22,8 @@ input[type=text]{width:100%;padding:12px 14px;font:inherit;color:var(--text);bac
 input[type=text]:focus{outline:2px solid var(--acc);border-color:transparent}
 .num{padding:8px 0;border:1px solid var(--line);background:var(--card);border-radius:8px}
 .num.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:600}
+.num.taken{background:var(--badbg);border-color:transparent;color:var(--bad);cursor:not-allowed;text-decoration:line-through}
+.num.mine{border-color:var(--ok);color:var(--ok)}
 .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tab{flex:1;min-width:140px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
 .tab.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
@@ -76,6 +78,7 @@ input[type=text]:disabled{opacity:.8}
 
     <section class="card">
       <h2>3. Номер задания (1–40)</h2>
+      <p class="muted">Задания, которые уже закреплены за чьей-то очередью на этой практической, закрыты (красные).</p>
       <div class="grid" id="tasks"></div>
     </section>
 
@@ -129,6 +132,7 @@ const valid = () => state.confirmed && clean(state.surname).length >= 1;
 const ownerKey = () => clean(state.surname).toLowerCase().replace(/ё/g,"е").replace(/[\/.\s]+/g,"_");
 const subjObj = () => SUBJECTS.find(s => s.id === state.subj);
 const slotId = o => state.subj + "_" + state.prac + "_" + o;
+const taskLockId = t => state.subj + "_" + state.prac + "_t" + t;
 const lockId = () => state.subj + "_" + state.prac + "_" + ownerKey();
 
 function el(tag, cls, text, on){
@@ -164,6 +168,7 @@ async function run(fn, okText){
   catch(e){
     const m = String(e && e.message || "");
     if (m === "taken") msg = "Эта очередь уже занята другим человеком.";
+    else if (m === "tasktaken") msg = "Это задание уже выбрано другим человеком. Выберите другое.";
     else if (m === "notmine") msg = "Это не ваша запись: менять её можно только под той же фамилией.";
     else msg = "Не удалось выполнить (" + (e && e.code || "ошибка") + ").";
   }finally{ busy = false; renderSlots(); }
@@ -178,12 +183,20 @@ function claim(o){
     await runTransaction(db, async tx => {
       const sRef = doc(db,"queue",slotId(o));
       const lRef = doc(db,"queue_locks",lockId());
+      const tRef = doc(db,"queue_tasks",taskLockId(state.task));
       const s = await tx.get(sRef);
       const l = await tx.get(lRef);
+      const t = await tx.get(tRef);
       if (s.exists()) throw new Error("taken");
-      if (l.exists()) tx.delete(doc(db,"queue",slotId(l.data().order)));
+      if (t.exists() && t.data().owner !== ownerKey()) throw new Error("tasktaken");
+      if (l.exists()){
+        const old = l.data();
+        tx.delete(doc(db,"queue",slotId(old.order)));
+        if (old.task !== state.task) tx.delete(doc(db,"queue_tasks",taskLockId(old.task)));
+      }
       tx.set(sRef, {subj:state.subj, prac:state.prac, order:o, owner:ownerKey(), name:clean(state.surname), task:state.task});
-      tx.set(lRef, {order:o});
+      tx.set(lRef, {order:o, task:state.task});
+      tx.set(tRef, {owner:ownerKey(), order:o});
     });
   }, had ? "Готово: запись перенесена на очередь №" + o + " (задача №" + state.task + ")." : "Готово: очередь №" + o + ", задача №" + state.task + ".");
 }
@@ -194,9 +207,17 @@ function changeTask(){
   run(async () => {
     await runTransaction(db, async tx => {
       const sRef = doc(db,"queue",slotId(m.order));
+      const lRef = doc(db,"queue_locks",lockId());
+      const tRef = doc(db,"queue_tasks",taskLockId(state.task));
       const s = await tx.get(sRef);
+      const t = await tx.get(tRef);
       if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
+      if (t.exists() && t.data().owner !== ownerKey()) throw new Error("tasktaken");
+      const oldTask = s.data().task;
+      if (oldTask !== state.task) tx.delete(doc(db,"queue_tasks",taskLockId(oldTask)));
       tx.update(sRef, {task:state.task});
+      tx.set(lRef, {order:m.order, task:state.task});
+      tx.set(tRef, {owner:ownerKey(), order:m.order});
     });
   }, "Готово: номер задачи изменён на №" + state.task + ".");
 }
@@ -211,11 +232,32 @@ function release(){
       if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
       tx.delete(sRef);
       tx.delete(doc(db,"queue_locks",lockId()));
+      tx.delete(doc(db,"queue_tasks",taskLockId(s.data().task)));
     });
   }, "Очередь №" + m.order + " освобождена.");
 }
 
+function renderTasks(){
+  const k = ownerKey();
+  const taken = {};
+  for (const o in slots){ taken[slots[o].task] = slots[o].owner; }
+  if (state.task && taken[state.task] && taken[state.task] !== k){
+    state.task = null;
+    msg = "Выбранное вами задание только что заняли. Выберите другое.";
+  }
+  const tg = document.getElementById("tasks"); tg.innerHTML = "";
+  for (let t=1;t<=MAX_TASK;t++){
+    const by = taken[t];
+    const other = by && by !== k;
+    const cls = "num" + (state.task===t ? " on" : "") + (other ? " taken" : "") + (by && !other && state.task!==t ? " mine" : "");
+    const b = el("button", cls, t, () => { state.task = t; msg = ""; render(); });
+    b.disabled = !!other;
+    tg.appendChild(b);
+  }
+}
+
 function renderSlots(){
+  renderTasks();
   document.getElementById("slotsTitle").textContent = "4. Очередь выступления — " + subjObj().name + ", практическая " + state.prac;
   const mb = document.getElementById("msg");
   mb.textContent = msg; mb.hidden = !msg;
@@ -270,10 +312,6 @@ function render(){
       state.prac = k; msg = ""; render();
     }));
   }
-  const tg = document.getElementById("tasks"); tg.innerHTML = "";
-  for (let t=1;t<=MAX_TASK;t++){
-    tg.appendChild(el("button","num"+(state.task===t?" on":""),t,() => { state.task = t; msg = ""; render(); }));
-  }
   const key = state.subj + "_" + state.prac;
   if (key !== subKey){ subKey = key; subscribe(); }
   renderSlots();
@@ -293,7 +331,7 @@ function onConfirm(){
   const v = clean(inp.value);
   if (v.length < 1){ err.hidden = false; return; }
   err.hidden = true;
-  state.surname = v; state.confirmed = true; inp.value = v; msg = "";
+  state.surname = v; state.confirmed = true; inp.value = v; msg = ""; state.task = null;
   try{ localStorage.setItem("surname", v); }catch(e){}
   lockUi(); render();
 }
