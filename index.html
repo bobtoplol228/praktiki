@@ -180,7 +180,7 @@ function claim(o){
   if (!state.task){ msg = "Сначала выберите номер задания (шаг 3)."; renderSlots(); return; }
   const had = mineSlot();
   if (had && had.order === o){ msg = "Это уже ваша очередь."; renderSlots(); return; }
-  if (had && had.done){ msg = "Вы отметили, что уже рассказали. Чтобы перенести запись, сначала снимите отметку «Рассказан»."; renderSlots(); return; }
+  if (had && had.done){ msg = "Вы отметили, что уже рассказали. Чтобы перенести запись, сначала снимите отметку «Рассказана»."; renderSlots(); return; }
   if (had && !confirm("У вас уже есть очередь №" + had.order + ". Перенести запись на №" + o + "?")) return;
   run(async () => {
     await runTransaction(db, async tx => {
@@ -215,7 +215,7 @@ function toggleDone(){
       if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
       tx.update(sRef, {done:v});
     });
-  }, v ? "Отмечено: вы рассказали (очередь №" + m.order + ")." : "Отметка «Рассказан» снята.");
+  }, v ? "Отмечено: вы рассказали (очередь №" + m.order + ")." : "Отметка «Рассказана» снята.");
 }
 
 function changeTask(){
@@ -283,12 +283,12 @@ function renderSlots(){
   box.innerHTML = "";
   const m = mineSlot();
   if (m){
-    box.appendChild(el("p", null, "Ваша запись: очередь №" + m.order + ", задача №" + m.task + (m.done ? " — «Рассказан»." : ".")));
+    box.appendChild(el("p", null, "Ваша запись: очередь №" + m.order + ", задача №" + m.task + (m.done ? " — «Рассказана»." : ".")));
     const bt = el("div","btns");
     if (m.done){
-      bt.appendChild(el("button","btn","Снять отметку «Рассказан»", toggleDone));
+      bt.appendChild(el("button","btn","Снять отметку «Рассказана»", toggleDone));
     } else {
-      bt.appendChild(el("button","btn pri","Рассказан", toggleDone));
+      bt.appendChild(el("button","btn pri","Рассказана", toggleDone));
       if (state.task && state.task !== m.task) bt.appendChild(el("button","btn","Сменить задачу на №" + state.task, changeTask));
       bt.appendChild(el("button","btn dng","Освободить очередь", release));
     }
@@ -314,7 +314,7 @@ function renderSlots(){
     if (x){
       b.appendChild(el("small",null,x.name));
       b.appendChild(el("small",null,"задача №" + x.task));
-      if (x.done) b.appendChild(el("small",null,"✓ Рассказан"));
+      if (x.done) b.appendChild(el("small",null,"✓ Рассказана"));
     }
     grid.appendChild(b);
   }
