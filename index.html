@@ -9,6 +9,7 @@
 :root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#6b7280;--line:#e3e6ee;--acc:#3b5bdb;--acc-t:#fff;--soft:#eef1ff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--text:#eceef5;--muted:#9aa1b2;--line:#2c3040;--acc:#7c93ff;--acc-t:#10131c;--soft:#252a3d;--bad:#ff9b92;--badbg:#3a2222;--ok:#7ddba3;--okbg:#1f3328}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
 h1{font-size:1.5rem;margin:0 0 4px}
@@ -51,6 +52,16 @@ input[type=text]:focus{outline:2px solid var(--acc);border-color:transparent}
 .row .btn{white-space:nowrap;padding:0 16px}
 .err{color:var(--bad)}
 input[type=text]:disabled{opacity:.8}
+.gate{position:relative}
+.gate.locked .gate-in{pointer-events:none;user-select:none}
+.cover{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:70px;background:rgba(127,127,127,.22);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:14px;text-align:center}
+.cover p{margin:0;padding:0 24px;font-weight:600}
+.lockbtn{width:88px;height:88px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:2.4rem;line-height:1;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5)}
+.modal[hidden]{display:none}
+.mbox{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mbox h3{margin:0 0 4px;font-size:1.05rem}
+.mbox p{margin:0 0 12px}
 .hint{color:var(--muted);text-align:center;padding:16px 0}
 </style>
 </head>
@@ -78,6 +89,8 @@ input[type=text]:disabled{opacity:.8}
       <div class="subtabs" id="subtabs"></div>
     </section>
 
+    <div class="gate" id="gate">
+    <div class="gate-in" id="gateIn">
     <section class="card">
       <h2>3. Номер задания (1–40)</h2>
       <p class="muted">Задания, которые уже закреплены за чьей-то очередью на этой практической, закрыты (красные).</p>
@@ -85,12 +98,34 @@ input[type=text]:disabled{opacity:.8}
     </section>
 
     <section class="card">
-      <h2 id="slotsTitle"></h2>
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h2 id="slotsTitle" style="margin:0"></h2>
+        <button class="btn" id="relock" type="button" hidden>🔒 Закрыть</button>
+      </div>
       <p class="muted">Каждую очередь может занять только один человек. Красные уже заняты. Под номером написаны фамилия и номер задачи.</p>
       <div class="msg" id="msg" hidden></div>
       <div class="mine-box" id="mineBox"></div>
       <div class="grid wide" id="slots"></div>
     </section>
+    </div>
+    <div class="cover" id="cover" hidden>
+      <button class="lockbtn" id="lockBtn" type="button" aria-label="Разблокировать практическую">🔒</button>
+      <p>Практическая закрыта. Нажмите на замок и введите пароль.</p>
+    </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="mbox">
+      <h3 id="mTitle">Введите пароль</h3>
+      <p class="muted" id="mSub"></p>
+      <input type="text" id="pw" inputmode="numeric" autocomplete="off" placeholder="Пароль" style="-webkit-text-security:disc">
+      <p class="muted err" id="pwErr" style="margin:8px 0 0" hidden>Неверный пароль.</p>
+      <div class="btns" style="margin-top:12px">
+        <button class="btn pri" id="pwOk" type="button">Подтвердить</button>
+        <button class="btn" id="pwCancel" type="button">Отмена</button>
+      </div>
+    </div>
   </div>
   <div class="hint" id="hint">Сначала введите фамилию и нажмите «Подтвердить».</div>
 </main>
@@ -128,6 +163,10 @@ try { state.surname = clean0(localStorage.getItem("surname") || ""); state.confi
 function clean0(s){ return s.trim().replace(/\s+/g, " "); }
 
 let unsub = null, slots = {}, busy = false, msg = "", subKey = null;
+let unlocked = new Set();
+const isOpenByDefault = (subj, prac) => subj === "economics" && prac <= 15;
+const isLocked = () => !isOpenByDefault(state.subj, state.prac) && !unlocked.has(state.subj + "_" + state.prac);
+const passwordFor = prac => String(prac) + "123";
 
 const clean = s => s.trim().replace(/\s+/g, " ");
 const valid = () => state.confirmed && clean(state.surname).length >= 1;
@@ -164,6 +203,7 @@ function subscribe(){
 
 async function run(fn, okText){
   if (busy) return;
+  if (isLocked()){ msg = "Практическая закрыта."; renderSlots(); return; }
   if (!db){ msg = "Нет связи с базой данных. Обновите страницу."; renderSlots(); return; }
   busy = true; msg = ""; renderSlots();
   try{ await fn(); msg = okText; }
@@ -177,6 +217,7 @@ async function run(fn, okText){
 }
 
 function claim(o){
+  if (isLocked()) return;
   if (!state.task){ msg = "Сначала выберите номер задания (шаг 3)."; renderSlots(); return; }
   const had = mineSlot();
   if (had && had.order === o){ msg = "Это уже ваша очередь."; renderSlots(); return; }
@@ -334,13 +375,20 @@ function render(){
   });
   const st = document.getElementById("subtabs"); st.innerHTML = "";
   for (let k=1;k<=subjObj().count;k++){
-    st.appendChild(el("button","st"+(state.prac===k?" on":""),"Практическая "+k,() => {
+    const lk = !isOpenByDefault(state.subj, k) && !unlocked.has(state.subj + "_" + k);
+    st.appendChild(el("button","st"+(state.prac===k?" on":""),"Практическая "+k+(lk?" 🔒":""),() => {
       state.prac = k; msg = ""; render();
     }));
   }
   const key = state.subj + "_" + state.prac;
   if (key !== subKey){ subKey = key; subscribe(); }
   renderSlots();
+  const locked = isLocked();
+  document.getElementById("gate").classList.toggle("locked", locked);
+  document.getElementById("cover").hidden = !locked;
+  const gi = document.getElementById("gateIn");
+  if (locked) gi.setAttribute("inert",""); else gi.removeAttribute("inert");
+  document.getElementById("relock").hidden = locked || isOpenByDefault(state.subj, state.prac);
 }
 
 const inp = document.getElementById("surname");
@@ -368,6 +416,50 @@ btn.addEventListener("click", onConfirm);
 lockUi();
 render();
 
+let pwMode = "unlock";
+const modal = document.getElementById("modal");
+const pwInp = document.getElementById("pw");
+const pwErr = document.getElementById("pwErr");
+function openModal(mode){
+  pwMode = mode;
+  document.getElementById("mTitle").textContent = mode === "unlock" ? "Разблокировать практическую" : "Закрыть практическую";
+  document.getElementById("mSub").textContent = subjObj().name + ", практическая " + state.prac + ". Введите пароль.";
+  pwInp.value = ""; pwErr.hidden = true; modal.hidden = false;
+  setTimeout(() => pwInp.focus(), 50);
+}
+function closeModal(){ modal.hidden = true; }
+async function submitPw(){
+  if (pwInp.value.trim() !== passwordFor(state.prac)){ pwErr.textContent = "Неверный пароль."; pwErr.hidden = false; return; }
+  if (!db){ pwErr.textContent = "Нет связи с базой данных. Обновите страницу."; pwErr.hidden = false; return; }
+  const id = state.subj + "_" + state.prac;
+  const unlock = pwMode === "unlock";
+  try{
+    await runTransaction(db, async tx => {
+      const r = doc(db,"queue_unlocked",id);
+      if (unlock) tx.set(r, {subj:state.subj, prac:state.prac, at:Date.now()}); else tx.delete(r);
+    });
+    closeModal();
+    msg = unlock ? "Практическая " + state.prac + " разблокирована." : "Практическая " + state.prac + " закрыта.";
+    render();
+  }catch(e){
+    pwErr.textContent = "Не удалось сохранить (" + (e && e.code || "ошибка") + ")."; pwErr.hidden = false;
+  }
+}
+document.getElementById("lockBtn").addEventListener("click", () => openModal("unlock"));
+document.getElementById("relock").addEventListener("click", () => openModal("lock"));
+document.getElementById("pwOk").addEventListener("click", submitPw);
+document.getElementById("pwCancel").addEventListener("click", closeModal);
+pwInp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); submitPw(); } if (e.key === "Escape") closeModal(); });
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+function watchUnlocked(){
+  onSnapshot(collection(db,"queue_unlocked"), snap => {
+    const u = new Set();
+    snap.forEach(d => { const x = d.data(); u.add(x.subj + "_" + x.prac); });
+    unlocked = u; render();
+  }, e => { setStatus("Не удалось получить список открытых практических (" + (e.code || "?") + ")."); });
+}
+
 async function initFb(){
   setStatus("Подключение к базе данных…");
   try{
@@ -376,6 +468,7 @@ async function initFb(){
     ({collection, query, where, onSnapshot, doc, runTransaction} = F);
     db = F.getFirestore(A.initializeApp(firebaseConfig));
     setStatus("");
+    watchUnlocked();
     subKey = null; render();
   }catch(e){
     setStatus("Не удалось подключиться к базе данных (" + ((e && e.message) || e) + "). Проверьте интернет и обновите страницу.");
