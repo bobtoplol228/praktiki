@@ -109,6 +109,8 @@ input[type=text]:disabled{opacity:.8}
 .bar>i{display:block;height:100%;background:var(--acc)}
 .icons{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
 .icons .ic{width:44px;height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:1.5rem;line-height:1}
+.icons .ic.lock{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:1rem;opacity:.6;line-height:1}
+.icons .ic small{font-size:.6rem}
 .icons .ic.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .tile{padding:12px 6px;border:1px solid var(--line);border-radius:10px;text-align:center;background:var(--card)}
@@ -327,14 +329,14 @@ const ICONS = ["🦊", "🐙", "🚀", "🐲", "🍀"];
 const SETS = [
   {id:"def", name:"Старт", lvl:0, emoji:"⭐", icon:"background:var(--soft);border:2px solid var(--line)", nameCss:"", slot:{bg:"",fg:""}, task:{bg:"",fg:""}, sw:"linear-gradient(135deg,#f6f7fb,#3b5bdb)"},
   {id:"ny", name:"Новогодний", lvl:1, emoji:"🎄", icon:"background:linear-gradient(135deg,#eaf6ff,#9fd2ff);border:2px solid #5aa9e6", nameCss:"color:#c62828", slot:{bg:"#e6f2ff",fg:"#0f3557"}, task:{bg:"#ffe0e0",fg:"#8a1c1c"}, sw:"linear-gradient(135deg,#dcebff,#c62828)", until:new Date(2027,2,1), note:"до 28 февраля"},
-  {id:"mint", name:"Мята", lvl:2, emoji:"🌿", icon:"background:linear-gradient(135deg,#d9f5e6,#8fe0b5);border:2px solid #3dbb7e", nameCss:"color:#2e9e57", slot:{bg:"#d9f5e6",fg:"#14452a"}, task:{bg:"#e1f7b8",fg:"#2c4a00"}, sw:"linear-gradient(135deg,#d9ecd8,#2e7d4f)"},
-  {id:"sky", name:"Небо", lvl:5, emoji:"☁️", icon:"background:linear-gradient(135deg,#d6ecff,#8cc8ff);border:2px solid #3b8fe0", nameCss:"color:#2f6fed", slot:{bg:"#d6ecff",fg:"#0f3557"}, task:{bg:"#b9dcff",fg:"#0a2f55"}, sw:"linear-gradient(135deg,#d4e9ff,#2b7de9)"},
-  {id:"lavender", name:"Лаванда", lvl:9, emoji:"🔮", icon:"background:linear-gradient(135deg,#ece4ff,#b9a4f5);border:2px solid #8a6ad9", nameCss:"color:#8e44ad", slot:{bg:"#e8e0fb",fg:"#2e2160"}, task:{bg:"#d3c6f7",fg:"#2b1a5e"}, sw:"linear-gradient(135deg,#e4d9fb,#7a4fd6)"},
-  {id:"sunset", name:"Закат", lvl:13, emoji:"🌅", icon:"background:linear-gradient(135deg,#ffd9a0,#ff7a59);border:2px solid #e0562f", nameCss:"color:#e8590c", slot:{bg:"#ffe3cf",fg:"#5a2a0a"}, task:{bg:"#ffc9a0",fg:"#5a2200"}, sw:"linear-gradient(135deg,#ffd9c0,#d9480f)"},
-  {id:"gold", name:"Золото", lvl:18, emoji:"👑", icon:"background:radial-gradient(circle at 30% 30%,#fff3c4,#e3b94a);border:3px solid #b8860b", nameCss:"color:#c99a0a", slot:{bg:"#fff6bf",fg:"#4a3d00"}, task:{bg:"#ffe08a",fg:"#4a3000"}, sw:"linear-gradient(135deg,#ffefb0,#b8860b)"},
-  {id:"space", name:"Космос", lvl:23, emoji:"🪐", icon:"background:#0d1020;border:3px solid #00e5ff;box-shadow:0 0 12px #00e5ff", nameCss:"color:#00b8d9", slot:{bg:"linear-gradient(135deg,#1b2455,#3b1f6b)",fg:"#f2f0ff"}, task:{bg:"#2a2f55",fg:"#cfe8ff"}, sw:"linear-gradient(135deg,#090a1e,#6c5ce7)"},
-  {id:"rainbow", name:"Радуга", lvl:27, emoji:"🌈", icon:"background:conic-gradient(#e53935,#fbc02d,#43a047,#1e88e5,#8e24aa,#e53935);border:3px solid #fff", nameCss:"background:linear-gradient(90deg,#e53935,#fb8c00,#fbc02d,#43a047,#1e88e5,#8e24aa);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent", slot:{bg:"linear-gradient(90deg,#ffd0d0,#fff0b8,#cdf2d0,#cfe4ff,#e6d4ff)",fg:"#222"}, task:{bg:"linear-gradient(90deg,#ffb3b3,#ffe08a,#b6f0b9,#a9d4ff,#d3b8ff)",fg:"#222"}, sw:"linear-gradient(135deg,#ffe3e3,#fff3cf,#dcecff,#eadcff)"},
-  {id:"legend", name:"Легенда", lvl:30, emoji:"🏆", icon:"background:radial-gradient(circle at 30% 30%,#fff3c4,#d4a72c 60%,#7a5a00);border:3px solid #fff3c4;box-shadow:0 0 14px #ffd54a", nameCss:"background:linear-gradient(90deg,#ffe08a,#d4a72c,#fff3c4,#d4a72c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent", slot:{bg:"linear-gradient(135deg,#2a1f00,#5a4300)",fg:"#ffe9a8"}, task:{bg:"#161200",fg:"#ffd54a"}, sw:"linear-gradient(135deg,#0c0a02,#e3b94a)"}
+  {id:"mint", name:"Мята", lvl:1, emoji:"🌿", icon:"background:linear-gradient(135deg,#d9f5e6,#8fe0b5);border:2px solid #3dbb7e", nameCss:"color:#2e9e57", slot:{bg:"#d9f5e6",fg:"#14452a"}, task:{bg:"#e1f7b8",fg:"#2c4a00"}, sw:"linear-gradient(135deg,#d9ecd8,#2e7d4f)"},
+  {id:"sky", name:"Небо", lvl:2, emoji:"☁️", icon:"background:linear-gradient(135deg,#d6ecff,#8cc8ff);border:2px solid #3b8fe0", nameCss:"color:#2f6fed", slot:{bg:"#d6ecff",fg:"#0f3557"}, task:{bg:"#b9dcff",fg:"#0a2f55"}, sw:"linear-gradient(135deg,#d4e9ff,#2b7de9)"},
+  {id:"lavender", name:"Лаванда", lvl:3, emoji:"🔮", icon:"background:linear-gradient(135deg,#ece4ff,#b9a4f5);border:2px solid #8a6ad9", nameCss:"color:#8e44ad", slot:{bg:"#e8e0fb",fg:"#2e2160"}, task:{bg:"#d3c6f7",fg:"#2b1a5e"}, sw:"linear-gradient(135deg,#e4d9fb,#7a4fd6)"},
+  {id:"sunset", name:"Закат", lvl:4, emoji:"🌅", icon:"background:linear-gradient(135deg,#ffd9a0,#ff7a59);border:2px solid #e0562f", nameCss:"color:#e8590c", slot:{bg:"#ffe3cf",fg:"#5a2a0a"}, task:{bg:"#ffc9a0",fg:"#5a2200"}, sw:"linear-gradient(135deg,#ffd9c0,#d9480f)"},
+  {id:"gold", name:"Золото", lvl:5, emoji:"👑", icon:"background:radial-gradient(circle at 30% 30%,#fff3c4,#e3b94a);border:3px solid #b8860b", nameCss:"color:#c99a0a", slot:{bg:"#fff6bf",fg:"#4a3d00"}, task:{bg:"#ffe08a",fg:"#4a3000"}, sw:"linear-gradient(135deg,#ffefb0,#b8860b)"},
+  {id:"space", name:"Космос", lvl:6, emoji:"🪐", icon:"background:#0d1020;border:3px solid #00e5ff;box-shadow:0 0 12px #00e5ff", nameCss:"color:#00b8d9", slot:{bg:"linear-gradient(135deg,#1b2455,#3b1f6b)",fg:"#f2f0ff"}, task:{bg:"#2a2f55",fg:"#cfe8ff"}, sw:"linear-gradient(135deg,#090a1e,#6c5ce7)"},
+  {id:"rainbow", name:"Радуга", lvl:7, emoji:"🌈", icon:"background:conic-gradient(#e53935,#fbc02d,#43a047,#1e88e5,#8e24aa,#e53935);border:3px solid #fff", nameCss:"background:linear-gradient(90deg,#e53935,#fb8c00,#fbc02d,#43a047,#1e88e5,#8e24aa);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent", slot:{bg:"linear-gradient(90deg,#ffd0d0,#fff0b8,#cdf2d0,#cfe4ff,#e6d4ff)",fg:"#222"}, task:{bg:"linear-gradient(90deg,#ffb3b3,#ffe08a,#b6f0b9,#a9d4ff,#d3b8ff)",fg:"#222"}, sw:"linear-gradient(135deg,#ffe3e3,#fff3cf,#dcecff,#eadcff)"},
+  {id:"legend", name:"Легенда", lvl:8, emoji:"🏆", icon:"background:radial-gradient(circle at 30% 30%,#fff3c4,#d4a72c 60%,#7a5a00);border:3px solid #fff3c4;box-shadow:0 0 14px #ffd54a", nameCss:"background:linear-gradient(90deg,#ffe08a,#d4a72c,#fff3c4,#d4a72c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent", slot:{bg:"linear-gradient(135deg,#2a1f00,#5a4300)",fg:"#ffe9a8"}, task:{bg:"#161200",fg:"#ffd54a"}, sw:"linear-gradient(135deg,#0c0a02,#e3b94a)"}
 ];
 const nm0 = (s, a, b) => s.id === "def" ? a : s.name;
 const ICON_SKINS  = SETS.map(s => ({id:s.id, name:nm0(s,"Простая"), lvl:s.lvl, css:s.icon, until:s.until, note:s.note}));
@@ -349,6 +351,18 @@ const CATS = [
   {key:"taskBg",    title:"Фон задания (вопрос)",  list:TASK_BGS},
   {key:"skin",      title:"Вид сайта",             list:SKINS}
 ];
+/* ===== Опыт (XP) и уровни ===== */
+const XP_PER_SLOT = 10;   // за выбранные задание и очередь
+const XP_PER_DONE = 10;   // за отметку «Рассказана»
+const XP_AT = [0, 20, 60, 120, 200, 300, 400, 500, 600];   // опыт, с которого начинается уровень 0..8
+const MAX_LEVEL = XP_AT.length - 1;
+const levelFromXp = x => { let l = 0; for (let i = 0; i < XP_AT.length; i++) if (x >= XP_AT[i]) l = i; return l; };
+const xpOf = arr => arr.length * XP_PER_SLOT + arr.filter(x => x.done).length * XP_PER_DONE;
+const ICON_REWARDS = {1:["🐸","🍃"], 2:["🦅","☁️"], 3:["🦄","🦋"], 4:["🦩","🌻"], 5:["🦁","⭐"], 6:["🛸","🌙"], 7:["🦜","🎈"], 8:["🐉","💎"]};
+const ICON_LVL = {};
+ICONS.forEach(i => { ICON_LVL[i] = 0; });
+Object.keys(ICON_REWARDS).forEach(l => ICON_REWARDS[l].forEach(i => { ICON_LVL[i] = +l; }));
+const ALL_ICONS = [...ICONS, ...Object.keys(ICON_REWARDS).sort((a,b) => a - b).flatMap(l => ICON_REWARDS[l])];
 const avail = o => !o.until || new Date() < o.until;
 const byId = (arr, id) => arr.find(x => x.id === id) || arr[0];
 
@@ -360,7 +374,7 @@ try { cachedSkin = localStorage.getItem("skin") || "def"; } catch(e){}
 
 let unsub = null, slots = {}, busy = false, msg = "", subKey = null;
 let unlocked = new Set();
-let profiles = {}, mySlots = [], loadedMine = false, unsubMine = null, prevLevel = null;
+let profiles = {}, mySlots = [], loadedMine = false, unsubMine = null, prevLevel = null, prevXp = null, unsubLeaders = null, leadersLoaded = false;
 let sheetOpen = false, sheetTab = "stats", decorMsg = "", leaders = [];
 const isOpenByDefault = (subj, prac) => subj === "economics" && prac <= 15;
 const isLocked = () => !isOpenByDefault(state.subj, state.prac) && !unlocked.has(state.subj + "_" + state.prac);
@@ -375,7 +389,8 @@ const slotId = o => state.subj + "_" + state.prac + "_" + o;
 const taskLockId = t => state.subj + "_" + state.prac + "_t" + t;
 const lockId = () => state.subj + "_" + state.prac + "_" + ownerKey();
 
-const level = () => mySlots.filter(x => x.done).length;
+const xp = () => xpOf(mySlots);
+const level = () => levelFromXp(xp());
 function myCos(){
   const p = profiles[ownerKey()] || {};
   return {icon:p.icon || iconFor(ownerKey(), null), iconSkin:p.iconSkin || "def", nameColor:p.nameColor || "def",
@@ -383,10 +398,9 @@ function myCos(){
 }
 function nextUnlock(){
   const L = level();
-  const higher = SETS.filter(x => avail(x) && x.lvl > L);
-  if (!higher.length) return null;
-  const n = Math.min(...higher.map(x => x.lvl));
-  return {lvl:n, sets:higher.filter(x => x.lvl === n)};
+  if (L >= MAX_LEVEL) return null;
+  const n = L + 1;
+  return {lvl:n, xp:XP_AT[n], sets:SETS.filter(x => avail(x) && x.lvl === n), icons:ICON_REWARDS[n] || []};
 }
 
 function el(tag, cls, text, on){
@@ -462,15 +476,21 @@ function sanitize(){
     const o = c.list.find(x => x.id === p[c.key]);
     if (!o || L < o.lvl || !avail(o)) patch[c.key] = c.list[0].id;
   });
+  if (p.icon && ICON_LVL[p.icon] !== undefined && L < ICON_LVL[p.icon]) patch.icon = iconFor(ownerKey(), null);
   if (Object.keys(patch).length) saveProfile(patch);
 }
 function afterMineChange(){
-  const L = level();
-  if (prevLevel !== null && L > prevLevel){
-    const got = SETS.filter(x => x.lvl === L && avail(x)).map(x => x.emoji + " " + x.name);
-    toast("🎉 Новый уровень: " + L + "!" + (got.length ? " Открыт сет: " + got.join(", ") + ". Загляните во вкладку «Сеты»." : ""));
+  const L = level(), X = xp();
+  if (prevXp !== null){
+    if (L > prevLevel){
+      const got = SETS.filter(x => x.lvl === L && avail(x)).map(x => x.emoji + " " + x.name);
+      const ic = ICON_REWARDS[L] || [];
+      toast("🎉 Уровень " + L + "! " + (got.length ? "Открыт сет: " + got.join(", ") + ". " : "") + (ic.length ? "Новые иконки: " + ic.join(" ") + "." : ""));
+    } else if (X > prevXp){
+      toast("+" + (X - prevXp) + " XP");
+    }
   }
-  prevLevel = L;
+  prevLevel = L; prevXp = X;
   sanitize();
   refreshAll();
 }
@@ -502,6 +522,7 @@ function openSheet(tab){
 }
 function closeSheet(){
   sheetOpen = false;
+  ensureLeaders();
   document.getElementById("sheet").hidden = true;
   document.body.style.overflow = "";
 }
@@ -516,48 +537,74 @@ function renderSheet(){
   });
   tabs.appendChild(el("button","x","✕", closeSheet));
 
-  const c = myCos(), L = level(), nx = nextUnlock();
+  const c = myCos(), L = level(), X = xp(), nx = nextUnlock();
   const head = document.getElementById("pHead"); head.innerHTML = "";
   const top = el("div","phead");
   top.appendChild(avatar(c.icon, c.iconSkin, 64));
   const info = el("div"); info.style.flex = "1"; info.style.minWidth = "0";
   const nm = el("div","pname"); nm.appendChild(nameNode({nameColor:c.nameColor}, clean(state.surname)));
   info.appendChild(nm);
-  info.appendChild(el("div","plvl","Уровень знаний: " + L));
-  const bar = el("div","bar"); const fill = el("i"); fill.style.width = (nx ? Math.min(100, Math.round(L / nx.lvl * 100)) : 100) + "%";
+  info.appendChild(el("div","plvl","Уровень " + L + (L >= MAX_LEVEL ? " (максимальный)" : "") + " · " + X + " XP"));
+  const bar = el("div","bar"); const fill = el("i");
+  fill.style.width = (L >= MAX_LEVEL ? 100 : Math.max(0, Math.min(100, Math.round((X - XP_AT[L]) / (XP_AT[L+1] - XP_AT[L]) * 100)))) + "%";
   bar.appendChild(fill); info.appendChild(bar);
-  info.appendChild(el("div","plvl", nx ? "До новых наград: ещё " + (nx.lvl - L) + " " + plural(nx.lvl - L) + " с отметкой «Рассказана»" : "Все награды открыты 🎉"));
+  info.appendChild(el("div","plvl", L >= MAX_LEVEL ? "Все награды открыты 🎉" : "До уровня " + (L + 1) + ": ещё " + (XP_AT[L+1] - X) + " XP"));
   top.appendChild(info);
   head.appendChild(top);
   const ic = el("div","icons");
   ic.appendChild(el("span","plvl","Иконка:"));
-  ICONS.forEach(i => ic.appendChild(el("button","ic"+(c.icon===i?" on":""), i, () => saveProfile({icon:i}))));
+  ALL_ICONS.forEach(i => {
+    const need = ICON_LVL[i], locked = L < need;
+    const b = el("button","ic" + (c.icon === i ? " on" : "") + (locked ? " lock" : ""), null, () => {
+      if (locked){ toast("Иконка откроется на уровне " + need + " (" + XP_AT[need] + " XP)"); return; }
+      saveProfile({icon:i});
+    });
+    if (locked){ b.appendChild(el("span",null,"🔒")); b.appendChild(el("small",null,"ур." + need)); b.title = "Уровень " + need; }
+    else b.textContent = i;
+    ic.appendChild(b);
+  });
   head.appendChild(ic);
 
   const body = document.getElementById("pBody"); body.innerHTML = "";
   if (sheetTab === "stats") renderStats(body); else if (sheetTab === "decor") renderDecor(body); else if (sheetTab === "sets") renderSets(body); else renderLeaders(body);
+  ensureLeaders();
 }
 function plural(n){ const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return "задание"; if (a >= 2 && a <= 4 && !(b >= 12 && b <= 14)) return "задания"; return "заданий"; }
 
 function renderStats(body){
-  const L = level(), nx = nextUnlock();
+  const L = level(), X = xp(), nx = nextUnlock();
   const done = mySlots.filter(x => x.done).length;
   const tiles = el("div","tiles");
-  [["Уровень", L],["Рассказано", done],["Записей", mySlots.length]].forEach(([t, v]) => {
+  [["Уровень", L],["Опыт, XP", X],["Рассказано", done]].forEach(([t, v]) => {
     const d = el("div","tile"); d.appendChild(el("b",null,String(v))); d.appendChild(el("span",null,t)); tiles.appendChild(d);
   });
   body.appendChild(tiles);
 
   const c1 = el("section","card");
-  c1.appendChild(el("h2",null,"Как растёт уровень"));
-  c1.appendChild(el("p","muted","Каждое задание, отмеченное кнопкой «Рассказана», даёт +1 уровень. Каждый уровень открывает сет из подходящих друг к другу предметов (вкладка «Сеты»)."));
+  c1.appendChild(el("h2",null,"Как получить опыт"));
+  const how = el("ul","list");
+  how.appendChild(el("li",null,"+" + XP_PER_SLOT + " XP — за выбранные задание и очередь"));
+  how.appendChild(el("li",null,"+" + XP_PER_DONE + " XP — за отметку «Рассказана»"));
+  c1.appendChild(how);
+  c1.appendChild(el("p","muted","За одну практическую можно получить до " + (XP_PER_SLOT + XP_PER_DONE) + " XP. Если освободить очередь или снять отметку по коду, опыт уменьшится.")).style.marginTop = "8px";
   if (nx){
-    c1.appendChild(el("p",null,"Следующая награда — уровень " + nx.lvl + ":"));
+    c1.appendChild(el("p",null,"Следующая награда — уровень " + nx.lvl + " (" + nx.xp + " XP, ещё " + (nx.xp - X) + " XP):"));
     const ul = el("ul","list");
-    nx.sets.forEach(x => ul.appendChild(el("li",null,x.emoji + " Сет «" + x.name + "»: иконка, цвет фамилии, фон места, фон задания и вид сайта в одном стиле")));
+    nx.sets.forEach(x => ul.appendChild(el("li",null,x.emoji + " Сет «" + x.name + "»")));
+    if (nx.icons.length) ul.appendChild(el("li",null,"Новые иконки: " + nx.icons.join(" ")));
     c1.appendChild(ul);
   } else c1.appendChild(el("p",null,"Все награды уже открыты 🎉"));
   body.appendChild(c1);
+
+  const c3 = el("section","card");
+  c3.appendChild(el("h2",null,"Награды по уровням"));
+  const lv = el("ul","list");
+  for (let n = 1; n <= MAX_LEVEL; n++){
+    const sets = SETS.filter(x => avail(x) && x.lvl === n).map(x => x.emoji + " " + x.name).join(" + ");
+    lv.appendChild(el("li",null,(L >= n ? "✓ " : "🔒 ") + "Уровень " + n + " · " + XP_AT[n] + " XP — " + sets + "; иконки " + (ICON_REWARDS[n] || []).join(" ")));
+  }
+  c3.appendChild(lv);
+  body.appendChild(c3);
 
   const c2 = el("section","card");
   c2.appendChild(el("h2",null,"Мои записи"));
@@ -578,7 +625,7 @@ function renderSets(body){
   const cur = myCos(), L = level(), nm = clean(state.surname);
   const intro = el("section","card");
   intro.appendChild(el("h2",null,"Сеты"));
-  intro.appendChild(el("p","muted","Сет — это иконка, цвет фамилии, фон места, фон задания и вид сайта в одном стиле. Каждый уровень открывает новый сет. Выбрать можно сет текущего уровня или любого прошлого."));
+  intro.appendChild(el("p","muted","Сет — это иконка, цвет фамилии, фон места, фон задания и вид сайта в одном стиле. Каждый уровень открывает новый сет и две новые иконки. Выбрать можно сет текущего уровня или любого прошлого."));
   if (decorMsg) intro.appendChild(el("div","msg", decorMsg));
   body.appendChild(intro);
   SETS.filter(avail).sort((a,b) => a.lvl - b.lvl).forEach(x => {
@@ -600,7 +647,7 @@ function renderSets(body){
     pv.appendChild(tk);
     const swt = el("div"); swt.style.cssText = "width:46px;height:30px;border-radius:8px;border:1px solid var(--line);background:" + x.sw; pv.appendChild(swt);
     card.appendChild(pv);
-    const b = el("button","btn" + (active || locked ? "" : " pri"), active ? "✓ Выбран" : locked ? "🔒 Нужен уровень " + x.lvl : "Выбрать сет", () => {
+    const b = el("button","btn" + (active || locked ? "" : " pri"), active ? "✓ Выбран" : locked ? "🔒 Нужен уровень " + x.lvl + " (" + XP_AT[x.lvl] + " XP)" : "Выбрать сет", () => {
       if (locked || active) return;
       decorMsg = "Сет «" + (x.id === "def" ? "Старт" : x.name) + "» применён.";
       saveProfile({iconSkin:x.id, nameColor:x.id, slotBg:x.id, taskBg:x.id, skin:x.id});
@@ -614,17 +661,18 @@ function renderSets(body){
 function renderLeaders(body){
   const card = el("section","card");
   card.appendChild(el("h2",null,"Лидеры"));
-  card.appendChild(el("p","muted","Рейтинг по уровню знаний: уровень равен числу заданий с отметкой «Рассказана»."));
+  card.appendChild(el("p","muted","Рейтинг по опыту (XP): +" + XP_PER_SLOT + " за выбранные задание и очередь, +" + XP_PER_DONE + " за «Рассказана»."));
   const k = ownerKey();
+  if (!leadersLoaded){ card.appendChild(el("p",null,"Загрузка рейтинга…")); body.appendChild(card); return; }
   if (!leaders.length){
-    card.appendChild(el("p",null,"Пока никто не набрал уровень. Отметьте своё задание «Рассказана», чтобы попасть в рейтинг."));
+    card.appendChild(el("p",null,"Пока никого нет. Выберите задание и очередь, чтобы попасть в рейтинг."));
     body.appendChild(card); return;
   }
-  let rank = 0, prev = null, shown = 0, myRank = null, myCount = null;
-  leaders.forEach((x, i) => {
-    if (x.count !== prev){ rank = (prev === null) ? 1 : rank + 1; prev = x.count; }
+  let rank = 0, prev = null, myRank = null, myXp = null;
+  leaders.forEach(x => {
+    if (x.xp !== prev){ rank = (prev === null) ? 1 : rank + 1; prev = x.xp; }
     x.rank = rank;
-    if (x.owner === k){ myRank = rank; myCount = x.count; }
+    if (x.owner === k){ myRank = rank; myXp = x.xp; }
   });
   leaders.slice(0, 20).forEach(x => {
     const pr = profiles[x.owner] || {};
@@ -632,12 +680,11 @@ function renderLeaders(body){
     row.appendChild(el("div","rk", x.rank === 1 ? "🥇" : x.rank === 2 ? "🥈" : x.rank === 3 ? "🥉" : String(x.rank)));
     row.appendChild(avatar(iconFor(x.owner, pr), pr.iconSkin || "def", 34));
     const ln = el("div","ln"); ln.appendChild(nameNode({nameColor:pr.nameColor}, x.name)); row.appendChild(ln);
-    row.appendChild(el("div","lv","Ур. " + x.count));
+    row.appendChild(el("div","lv","Ур. " + x.lvl + " · " + x.xp + " XP"));
     card.appendChild(row);
-    shown++;
   });
-  if (myRank && myRank > 20) card.appendChild(el("p","muted","Ваше место: " + myRank + " (уровень " + myCount + ")")).style.marginTop = "10px";
-  if (!myRank) card.appendChild(el("p","muted","Вас пока нет в рейтинге: отметьте задание «Рассказана».")).style.marginTop = "10px";
+  if (myRank && myRank > 20) card.appendChild(el("p","muted","Ваше место: " + myRank + " (" + myXp + " XP)")).style.marginTop = "10px";
+  if (!myRank) card.appendChild(el("p","muted","Вас пока нет в рейтинге: выберите задание и очередь.")).style.marginTop = "10px";
   body.appendChild(card);
 }
 
@@ -647,12 +694,12 @@ function optSection(parent, title, items, curId, preview, onPick){
   items.forEach(o => {
     const locked = level() < o.lvl;
     const b = el("button","opt"+(curId===o.id?" on":"")+(locked?" lock":""), null, () => {
-      if (locked){ decorMsg = "«" + o.name + "» откроется на уровне " + o.lvl + ". Сейчас у вас уровень " + level() + "."; renderSheet(); return; }
+      if (locked){ decorMsg = "«" + o.name + "» откроется на уровне " + o.lvl + " (" + XP_AT[o.lvl] + " XP). Сейчас у вас уровень " + level() + " (" + xp() + " XP)."; renderSheet(); return; }
       decorMsg = ""; onPick(o);
     });
     const pv = el("div","pv"); pv.appendChild(preview(o)); b.appendChild(pv);
     b.appendChild(el("span",null,o.name));
-    b.appendChild(el("small",null, locked ? "🔒 Уровень " + o.lvl : (o.lvl ? "Уровень " + o.lvl : "Доступно сразу") + (o.note ? " · " + o.note : "")));
+    b.appendChild(el("small",null, locked ? "🔒 Уровень " + o.lvl + " · " + XP_AT[o.lvl] + " XP" : (o.lvl ? "Уровень " + o.lvl : "Доступно сразу") + (o.note ? " · " + o.note : "")));
     g.appendChild(b);
   });
   parent.appendChild(g);
@@ -685,7 +732,7 @@ function subscribe(){
 }
 function subscribeMine(){
   if (unsubMine){ unsubMine(); unsubMine = null; }
-  mySlots = []; loadedMine = false; prevLevel = null;
+  mySlots = []; loadedMine = false; prevLevel = null; prevXp = null;
   if (!db || !valid()){ refreshAll(); return; }
   unsubMine = onSnapshot(query(collection(db,"queue"), where("owner","==",ownerKey())), snap => {
     const a = []; snap.forEach(d => a.push(d.data()));
@@ -698,13 +745,23 @@ function watchProfiles(){
     profiles = m; sanitize(); refreshAll();
   }, e => { setStatus("Оформление недоступно (" + (e.code || "?") + "). Обновите правила Firebase: нужна коллекция queue_profiles."); });
 }
-function watchLeaders(){
-  onSnapshot(query(collection(db,"queue"), where("done","==",true)), snap => {
-    const m = {};
-    snap.forEach(d => { const x = d.data(); const o = m[x.owner] || (m[x.owner] = {owner:x.owner, name:x.name, count:0}); o.count++; o.name = x.name; });
-    leaders = Object.values(m).sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, "ru"));
-    if (sheetOpen && sheetTab === "leaders") renderSheet();
-  }, e => { setStatus("Не удалось загрузить рейтинг (" + (e.code || "?") + ")."); });
+function ensureLeaders(){
+  const need = sheetOpen && sheetTab === "leaders" && !!db;
+  if (need && !unsubLeaders){
+    unsubLeaders = onSnapshot(collection(db,"queue"), snap => {
+      const m = {};
+      snap.forEach(d => {
+        const x = d.data();
+        const o = m[x.owner] || (m[x.owner] = {owner:x.owner, name:x.name, xp:0});
+        o.xp += XP_PER_SLOT + (x.done ? XP_PER_DONE : 0); o.name = x.name;
+      });
+      leaders = Object.values(m).map(o => ({...o, lvl:levelFromXp(o.xp)})).sort((a,b) => b.xp - a.xp || a.name.localeCompare(b.name, "ru"));
+      leadersLoaded = true;
+      if (sheetOpen && sheetTab === "leaders") renderSheet();
+    }, e => { setStatus("Не удалось загрузить рейтинг (" + (e.code || "?") + ")."); });
+  } else if (!need && unsubLeaders){
+    unsubLeaders(); unsubLeaders = null; leaders = []; leadersLoaded = false;
+  }
 }
 function watchUnlocked(){
   onSnapshot(collection(db,"queue_unlocked"), snap => {
@@ -756,13 +813,13 @@ function claim(o){
       tx.set(lRef, {order:o, task:state.task});
       tx.set(tRef, {owner:ownerKey(), order:o});
     });
-  }, had ? "Готово: запись перенесена на очередь №" + o + " (задача №" + state.task + ")." : "Готово: очередь №" + o + ", задача №" + state.task + ".");
+  }, had ? "Готово: запись перенесена на очередь №" + o + " (задача №" + state.task + ")." : "Готово: очередь №" + o + ", задача №" + state.task + " (+" + XP_PER_SLOT + " XP).");
 }
 
 function markDone(){
   const m = mineSlot();
   if (!m || m.done) return;
-  if (!confirm("Отметить «Рассказана»? Это даст +1 уровень. Снять отметку потом можно будет только по коду внизу страницы.")) return;
+  if (!confirm("Отметить «Рассказана»? Это даст +"+XP_PER_DONE+" XP. Снять отметку потом можно будет только по коду внизу страницы.")) return;
   run(async () => {
     await runTransaction(db, async tx => {
       const sRef = doc(db,"queue",slotId(m.order));
@@ -770,7 +827,7 @@ function markDone(){
       if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
       tx.update(sRef, {done:true});
     });
-  }, "Отмечено: «Рассказана» (очередь №" + m.order + ").");
+  }, "Отмечено: «Рассказана» (очередь №" + m.order + "), +" + XP_PER_DONE + " XP.");
 }
 
 function changeTask(){
@@ -852,7 +909,7 @@ async function unmark(){
       tx.update(sRef, {done:false});
     });
     codeEl.value = "";
-    show("Готово: отметка «Рассказана» снята. Уровень уменьшился.");
+    show("Готово: отметка «Рассказана» снята, опыт уменьшился.");
   }catch(e){
     show("Не удалось снять отметку (" + (e && e.code || e && e.message || "ошибка") + ").");
   }
@@ -1027,7 +1084,7 @@ function onConfirm(){
   if (state.confirmed){
     state.confirmed = false; msg = ""; closeSheet(); lockUi();
     if (unsubMine){ unsubMine(); unsubMine = null; }
-    mySlots = []; loadedMine = false; prevLevel = null;
+    mySlots = []; loadedMine = false; prevLevel = null; prevXp = null;
     inp.focus(); render(); return;
   }
   const v = clean(inp.value);
@@ -1057,9 +1114,9 @@ async function initFb(){
     setStatus("");
     watchUnlocked();
     watchProfiles();
-    watchLeaders();
     subKey = null; render();
     subscribeMine();
+    ensureLeaders();
   }catch(e){
     setStatus("Не удалось подключиться к базе данных (" + ((e && e.message) || e) + "). Проверьте интернет и обновите страницу.");
   }
