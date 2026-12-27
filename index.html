@@ -36,9 +36,14 @@ h1{font-size:1.5rem;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 input[type=text],select{width:100%;padding:12px 14px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px}
 input[type=text]:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
-.num{padding:8px 0;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.num{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:46px;padding:5px 0;border:2px solid var(--line);background:var(--card);border-radius:8px;overflow:hidden}
+.num .tn{line-height:1.1}
+.num .av{box-shadow:none}
 .num.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:600}
-.num.taken{background:var(--badbg);border-color:transparent;color:var(--bad);cursor:not-allowed;text-decoration:line-through}
+.num.taken{background:var(--badbg);border-color:var(--bad);color:var(--bad);cursor:not-allowed}
+.num.taken .tn{text-decoration:line-through}
+.num.mine{border-color:var(--ok)}
+.num.cust .tn{font-weight:700}
 .num.mine{border-color:var(--ok);color:var(--ok)}
 .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .tab{flex:1;min-width:110px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
@@ -48,6 +53,10 @@ input[type=text]:focus,select:focus{outline:2px solid var(--acc);border-color:tr
 .st.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:600}
 .slot{padding:6px 4px;border:1px solid var(--line);background:var(--card);border-radius:8px;line-height:1.2;min-height:54px;overflow:hidden}
 .slot .n{display:block;font-weight:600}
+.slot small.nm{display:flex;align-items:center;gap:4px;min-width:0}
+.slot small.nm .nt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.slot small.nm .av{flex:none}
+.slot.cust small.chip.soft{background:color-mix(in srgb,currentColor 14%,transparent)}
 .slot small{display:block;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.taken{background:var(--badbg);border-color:transparent;color:var(--bad);cursor:not-allowed}
 .slot.taken small{color:var(--bad)}
@@ -369,7 +378,7 @@ const lockId = () => state.subj + "_" + state.prac + "_" + ownerKey();
 const level = () => mySlots.filter(x => x.done).length;
 function myCos(){
   const p = profiles[ownerKey()] || {};
-  return {icon:p.icon || ICONS[0], iconSkin:p.iconSkin || "def", nameColor:p.nameColor || "def",
+  return {icon:p.icon || iconFor(ownerKey(), null), iconSkin:p.iconSkin || "def", nameColor:p.nameColor || "def",
           slotBg:p.slotBg || "def", taskBg:p.taskBg || "def", skin:p.skin || cachedSkin};
 }
 function nextUnlock(){
@@ -396,6 +405,11 @@ function avatar(icon, skinId, size){
   const a = el("div","av", icon);
   a.style.cssText = "--s:" + size + "px;" + byId(ICON_SKINS, skinId).css;
   return a;
+}
+function iconFor(owner, pr){
+  if (pr && pr.icon) return pr.icon;
+  let h = 0; for (const ch of String(owner)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return ICONS[h % ICONS.length];
 }
 function nameNode(pr, name){
   const w = el("span");
@@ -616,7 +630,7 @@ function renderLeaders(body){
     const pr = profiles[x.owner] || {};
     const row = el("div","lrow" + (x.owner === k ? " me" : ""));
     row.appendChild(el("div","rk", x.rank === 1 ? "🥇" : x.rank === 2 ? "🥈" : x.rank === 3 ? "🥉" : String(x.rank)));
-    row.appendChild(avatar(pr.icon || ICONS[0], pr.iconSkin || "def", 34));
+    row.appendChild(avatar(iconFor(x.owner, pr), pr.iconSkin || "def", 34));
     const ln = el("div","ln"); ln.appendChild(nameNode({nameColor:pr.nameColor}, x.name)); row.appendChild(ln);
     row.appendChild(el("div","lv","Ур. " + x.count));
     card.appendChild(row);
@@ -848,18 +862,27 @@ async function unmark(){
 function renderTasks(){
   const k = ownerKey();
   const taken = {};
-  for (const o in slots){ taken[slots[o].task] = slots[o].owner; }
-  if (state.task && taken[state.task] && taken[state.task] !== k){
+  for (const o in slots){ taken[slots[o].task] = slots[o]; }
+  if (state.task && taken[state.task] && taken[state.task].owner !== k){
     state.task = null;
     msg = "Выбранное вами задание только что заняли. Выберите другое.";
   }
   const tg = document.getElementById("tasks"); tg.innerHTML = "";
   for (let t=1;t<=MAX_TASK;t++){
-    const by = taken[t];
-    const other = by && by !== k;
-    const cls = "num" + (state.task===t ? " on" : "") + (other ? " taken" : "") + (by && !other && state.task!==t ? " mine" : "");
-    const b = el("button", cls, t, () => { state.task = t; msg = ""; render(); });
+    const x = taken[t];
+    const other = x && x.owner !== k;
+    const pr = x ? (profiles[x.owner] || {}) : null;
+    const tb = pr ? byId(TASK_BGS, pr.taskBg) : null;
+    const cust = !!(x && tb && tb.bg);
+    const cls = "num" + (state.task===t ? " on" : "") + (other ? " taken" : "") + (x && !other && state.task!==t ? " mine" : "") + (cust ? " cust" : "");
+    const b = el("button", cls, null, () => { state.task = t; msg = ""; render(); });
     b.disabled = !!other;
+    b.appendChild(el("span","tn",String(t)));
+    if (x){
+      if (cust && state.task !== t){ b.style.background = tb.bg; b.style.color = tb.fg; }
+      b.appendChild(avatar(iconFor(x.owner, pr), pr.iconSkin || "def", 16));
+      b.title = x.name;
+    }
     tg.appendChild(b);
   }
 }
@@ -908,9 +931,15 @@ function renderSlots(){
     b.appendChild(el("span","n",String(o)));
     if (x){
       if (sb && sb.bg){ b.style.background = sb.bg; b.style.color = sb.fg; }
-      const nm = el("small","nm"); nm.appendChild(nameNode(pr, x.name)); b.appendChild(nm);
-      const tk = el("small", (tb && tb.bg) ? "chip" : null, "задача №" + x.task);
-      if (tb && tb.bg){ tk.style.background = tb.bg; tk.style.color = tb.fg; }
+      const nm = el("small","nm");
+      nm.appendChild(avatar(iconFor(x.owner, pr), pr.iconSkin || "def", 18));
+      const nt = el("span","nt",x.name);
+      const nc = byId(NAME_COLORS, pr.nameColor);
+      if (nc.css) nt.style.cssText = nc.css;
+      nm.appendChild(nt); b.appendChild(nm);
+      const hasTb = !!(tb && tb.bg), hasSb = !!(sb && sb.bg);
+      const tk = el("small", hasTb ? "chip" : (hasSb ? "chip soft" : null), "задача №" + x.task);
+      if (hasTb){ tk.style.background = tb.bg; tk.style.color = tb.fg; }
       b.appendChild(tk);
       if (x.done) b.appendChild(el("small",null,"✓ Рассказана"));
     }
