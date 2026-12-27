@@ -4,31 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate">
-<title>🎄 Запись на практические работы</title>
-<meta name="theme-color" content="#1c3f86">
+<title>Запись на практические работы</title>
 <style>
-:root{--bg:#eaf2ff;--bg-grad:linear-gradient(180deg,#dcebff 0%,#eef5ff 35%,#f8fbff 100%);--gold:#d4a72c;--card:#fff;--text:#1b1f2a;--muted:#6b7280;--line:#e3e6ee;--acc:#3b5bdb;--acc-t:#fff;--soft:#eef1ff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1328;--bg-grad:linear-gradient(180deg,#0a1230 0%,#0f1d3d 45%,#0c2030 100%);--gold:#e3b94a;--card:#15203b;--text:#eceef5;--muted:#9fb0cf;--line:#2a3a62;--acc:#8aa4ff;--acc-t:#0c1428;--soft:#1e2d52;--bad:#ff9b92;--badbg:#3a2222;--ok:#7ddba3;--okbg:#1f3328}}
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1f2a;--muted:#6b7280;--line:#e3e6ee;--acc:#3b5bdb;--acc-t:#fff;--soft:#eef1ff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--text:#eceef5;--muted:#9aa1b2;--line:#2c3040;--acc:#7c93ff;--acc-t:#10131c;--soft:#252a3d;--bad:#ff9b92;--badbg:#3a2222;--ok:#7ddba3;--okbg:#1f3328}}
+
+/* ===== Скины сайта ===== */
+html[data-skin="ny"]{--bg:#eaf2ff;--bg-grad:linear-gradient(180deg,#dcebff 0%,#eef5ff 35%,#f8fbff 100%);--gold:#d4a72c;--card-top:var(--gold);--card-topw:3px;--card-shadow:0 6px 20px rgba(30,60,120,.10);--h2-ico:"❄ "}
+@media (prefers-color-scheme:dark){html[data-skin="ny"]{--bg:#0b1328;--bg-grad:linear-gradient(180deg,#0a1230 0%,#0f1d3d 45%,#0c2030 100%);--gold:#e3b94a;--card:#15203b;--muted:#9fb0cf;--line:#2a3a62;--acc:#8aa4ff;--acc-t:#0c1428;--soft:#1e2d52}}
+html[data-skin="mint"]{--bg:#e9f3e8;--bg-grad:linear-gradient(180deg,#d9ecd8,#f1f8ef);--card:#fff;--text:#15301f;--muted:#587060;--line:#cde2cf;--acc:#2e7d4f;--acc-t:#fff;--soft:#e1f2e5;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;--card-topw:3px;color-scheme:light;--card-top:#7fb685;--h2-ico:"🌿 "}
+html[data-skin="sky"]{--bg:#e6f2ff;--bg-grad:linear-gradient(180deg,#d4e9ff,#f4f9ff);--card:#fff;--text:#10304f;--muted:#5a7390;--line:#c9defa;--acc:#2b7de9;--acc-t:#fff;--soft:#e1eeff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;--card-topw:3px;color-scheme:light;--card-top:#6fb3ff;--h2-ico:"☁ "}
+html[data-skin="lavender"]{--bg:#f0eafc;--bg-grad:linear-gradient(180deg,#e4d9fb,#f8f4ff);--card:#fff;--text:#2a1c4e;--muted:#75679b;--line:#dccffa;--acc:#7a4fd6;--acc-t:#fff;--soft:#ece4ff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;--card-topw:3px;color-scheme:light;--card-top:#b79bf0;--h2-ico:"🔮 "}
+html[data-skin="sunset"]{--bg:#fff0e4;--bg-grad:linear-gradient(180deg,#ffd9c0,#fff3ea 60%,#fff8f2);--card:#fffdfb;--text:#3a1f12;--muted:#8a6a58;--line:#f2d3bd;--acc:#d9480f;--acc-t:#fff;--soft:#ffe8d6;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;--card-topw:3px;color-scheme:light;--card-top:#f59f6c;--h2-ico:"🌅 "}
+html[data-skin="gold"]{--bg:#fff8dc;--bg-grad:linear-gradient(180deg,#ffefb0,#fffbea);--card:#fffef7;--text:#3b2f00;--muted:#8a7a3a;--line:#f0e0a0;--acc:#b8860b;--acc-t:#fff;--soft:#fff3c0;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;--card-topw:3px;color-scheme:light;--card-top:#e3b94a;--h2-ico:"👑 "}
+html[data-skin="rainbow"]{--bg:#fdf3ff;--bg-grad:linear-gradient(135deg,#ffe3e3,#fff3cf 25%,#e3f8e5 50%,#dcecff 75%,#eadcff);--card:#fff;--text:#222;--muted:#6a6a7a;--line:#e6dff5;--acc:#6a4cd6;--acc-t:#fff;--soft:#f3eeff;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ee;--card-topw:3px;color-scheme:light;--card-top:#ff8a65;--h2-ico:"🌈 "}
+html[data-skin="space"]{--bg:#090a1e;--bg-grad:linear-gradient(180deg,#090a1e,#1a1042);--bg-img:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#cfd8ff,transparent),radial-gradient(1px 1px at 130px 170px,#fff,transparent);--bg-size:200px 200px,200px 200px,200px 200px,200px 200px,auto;--bg-rep:repeat,repeat,repeat,repeat,no-repeat;--card:#14143a;--text:#ecebff;--muted:#a6a3d6;--line:#2d2a63;--acc:#9b8cff;--acc-t:#0a0a1f;--soft:#211f4d;--bad:#ff9b92;--badbg:#3a2222;--ok:#7ddba3;--okbg:#1f3328;--card-top:#6c5ce7;--card-topw:3px;--h2-ico:"🪐 ";color-scheme:dark}
+html[data-skin="legend"]{--bg:#0c0a02;--bg-grad:linear-gradient(180deg,#0c0a02,#241a00);--card:#17120a;--text:#fff4d1;--muted:#c9b36a;--line:#3d3210;--acc:#e3b94a;--acc-t:#1a1300;--soft:#2a2208;--bad:#ff9b92;--badbg:#3a2222;--ok:#7ddba3;--okbg:#1f3328;--card-top:#e3b94a;--card-topw:3px;--h2-ico:"🏆 ";color-scheme:dark}
+
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:var(--bg-grad,var(--bg)) no-repeat;background-color:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 16px 48px}
-h1{font-size:1.5rem;margin:0 0 4px}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-color:var(--bg);background-image:var(--bg-img,none),var(--bg-grad,linear-gradient(var(--bg),var(--bg)));background-size:var(--bg-size,auto);background-repeat:var(--bg-rep,no-repeat)}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.5rem;margin:0}
 .sub{color:var(--muted);margin:0 0 20px}
-.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 6px 20px rgba(30,60,120,.10)}
+.card{background:var(--card);border:1px solid var(--line);border-top:var(--card-topw,1px) solid var(--card-top,var(--line));border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:var(--card-shadow,none)}
 .card h2{font-size:1rem;margin:0 0 10px}
-.card h2::before{content:"❄ ";color:var(--acc)}
+.card h2::before{content:var(--h2-ico,"")}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 button{font:inherit;color:inherit;cursor:pointer}
-input[type=text]{width:100%;padding:12px 14px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px}
-input[type=text]:focus{outline:2px solid var(--acc);border-color:transparent}
+input[type=text],select{width:100%;padding:12px 14px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+input[type=text]:focus,select:focus{outline:2px solid var(--acc);border-color:transparent}
 .num{padding:8px 0;border:1px solid var(--line);background:var(--card);border-radius:8px}
 .num.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc);font-weight:600}
 .num.taken{background:var(--badbg);border-color:transparent;color:var(--bad);cursor:not-allowed;text-decoration:line-through}
 .num.mine{border-color:var(--ok);color:var(--ok)}
 .tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.tab{flex:1;min-width:140px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
+.tab{flex:1;min-width:110px;padding:10px 12px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:600}
 .tab.on{background:var(--acc);color:var(--acc-t);border-color:var(--acc)}
 .subtabs{display:flex;flex-wrap:wrap;gap:6px}
 .st{padding:6px 12px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:.9rem}
@@ -42,6 +55,12 @@ input[type=text]:focus{outline:2px solid var(--acc);border-color:transparent}
 .slot.done small{color:var(--acc)}
 .slot.mine{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .slot.mine small{color:var(--ok)}
+.slot.cust{border-width:2px}
+.slot.cust.taken{border-color:var(--bad)}
+.slot.cust.mine{border-color:var(--ok)}
+.slot.cust.done{border-color:var(--acc)}
+.slot.cust small{color:inherit}
+.slot small.chip{display:inline-block;max-width:100%;padding:1px 6px;border-radius:6px;margin:1px 0}
 .msg{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:.95rem}
 .muted{color:var(--muted);font-size:.9rem;margin:0 0 10px}
 .mine-box{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px}
@@ -59,27 +78,76 @@ input[type=text]:disabled{opacity:.8}
 .cover{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:70px;background:rgba(127,127,127,.22);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border-radius:14px;text-align:center}
 .cover p{margin:0;padding:0 24px;font-weight:600}
 .lockbtn{width:88px;height:88px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:2.4rem;line-height:1;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5)}
-.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.5)}
 .mbox{width:100%;max-width:340px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .mbox h3{margin:0 0 4px;font-size:1.05rem}
 .mbox p{margin:0 0 12px}
-#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
-.garland{height:46px;margin:0 -16px 6px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='46' viewBox='0 0 96 46'><path d='M0 4 Q48 34 96 4' fill='none' stroke='%23567a5a' stroke-width='2'/><g><circle cx='14' cy='15' r='5' fill='%23e53935'/><circle cx='48' cy='23' r='5' fill='%23fbc02d'/><circle cx='82' cy='15' r='5' fill='%2343a047'/></g><g fill='%23666' ><rect x='12' y='8' width='4' height='4'/><rect x='46' y='16' width='4' height='4'/><rect x='80' y='8' width='4' height='4'/></g></svg>") repeat-x top center;animation:twinkle 2.4s ease-in-out infinite alternate}
-@keyframes twinkle{from{filter:brightness(.85) saturate(.9)}to{filter:brightness(1.35) saturate(1.3) drop-shadow(0 0 4px rgba(255,220,120,.7))}}
-.ny{display:inline-block;margin:0 0 18px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:#fff;background:linear-gradient(90deg,#c62828,#e0453a 50%,#2e7d32);box-shadow:0 4px 14px rgba(198,40,40,.3)}
-h1{text-shadow:0 1px 0 rgba(255,255,255,.4)}
-@media (prefers-color-scheme:dark){h1{text-shadow:none}}
-@media (prefers-reduced-motion:reduce){.garland{animation:none}}
 .hint{color:var(--muted);text-align:center;padding:16px 0}
+
+/* верхняя панель и профиль */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.pbtn{display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-weight:600;white-space:nowrap}
+.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:var(--s,44px);height:var(--s,44px);font-size:calc(var(--s,44px)*.55);flex:none;line-height:1}
+.sheet{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--bg);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 40px}
+.sheet-in{max-width:900px;margin:0 auto}
+.stabs{display:flex;gap:8px;margin-bottom:12px;align-items:stretch;flex-wrap:wrap}
+.stabs .tab{flex:1 1 30%;min-width:0;padding:10px 6px;font-size:.9rem}
+.stabs .x{flex:none;width:44px;border:1px solid var(--line);background:var(--card);border-radius:10px}
+.phead{display:flex;gap:14px;align-items:center}
+.pname{font-size:1.25rem;font-weight:700;word-break:break-word}
+.plvl{font-size:.95rem;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.bar>i{display:block;height:100%;background:var(--acc)}
+.icons{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.icons .ic{width:44px;height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;font-size:1.5rem;line-height:1}
+.icons .ic.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{padding:12px 6px;border:1px solid var(--line);border-radius:10px;text-align:center;background:var(--card)}
+.tile b{display:block;font-size:1.4rem}
+.tile span{font-size:.8rem;color:var(--muted)}
+.dh{margin:14px 0 8px;font-size:.95rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border:2px solid var(--line);border-radius:10px;background:var(--card);min-height:84px;text-align:center}
+.opt.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.opt.lock{opacity:.6}
+.opt small{font-size:.7rem;color:var(--muted)}
+.opt .pv{min-height:34px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.pv .mini{padding:6px 12px;border-radius:8px;border:1px solid var(--line)}
+.pv .sw{width:46px;height:30px;border-radius:8px;border:1px solid var(--line)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.list li:last-child{border-bottom:0}
+.setcard.active{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.sh b{font-size:1.05rem}
+.sprev{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border-bottom:1px solid var(--line)}
+.lrow.me{background:var(--soft);border-bottom-color:transparent}
+.lrow .rk{width:34px;text-align:center;font-weight:700;flex:none}
+.lrow .ln{flex:1;min-width:0;font-weight:600;word-break:break-word}
+.lrow .lv{flex:none;font-weight:700;color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;max-width:90vw;padding:12px 18px;border-radius:12px;background:var(--acc);color:var(--acc-t);font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);text-align:center}
+
+/* новогоднее оформление: только в скине «Новогодний» */
+#snow{display:none;position:fixed;inset:0;z-index:0;pointer-events:none}
+.garland{display:none;height:46px;margin:-24px -16px 6px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='46' viewBox='0 0 96 46'><path d='M0 4 Q48 34 96 4' fill='none' stroke='%23567a5a' stroke-width='2'/><g><circle cx='14' cy='15' r='5' fill='%23e53935'/><circle cx='48' cy='23' r='5' fill='%23fbc02d'/><circle cx='82' cy='15' r='5' fill='%2343a047'/></g><g fill='%23666'><rect x='12' y='8' width='4' height='4'/><rect x='46' y='16' width='4' height='4'/><rect x='80' y='8' width='4' height='4'/></g></svg>") repeat-x top center;animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{filter:brightness(.85) saturate(.9)}to{filter:brightness(1.35) saturate(1.3) drop-shadow(0 0 4px rgba(255,220,120,.7))}}
+.ny{display:none;margin:0 0 18px;padding:6px 14px;border-radius:999px;font-weight:600;font-size:.95rem;color:#fff;background:linear-gradient(90deg,#c62828,#e0453a 50%,#2e7d32);box-shadow:0 4px 14px rgba(198,40,40,.3)}
+html[data-skin="ny"] #snow,html[data-skin="ny"] .garland{display:block}
+html[data-skin="ny"] .ny{display:inline-block}
+html[data-skin="ny"] h1::before{content:"🎄 "}
+@media (prefers-reduced-motion:reduce){.garland{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 <main>
   <div class="garland" aria-hidden="true"></div>
-  <h1>🎄 Запись на практические работы</h1>
-  <div class="ny">С наступающим Новым 2027 годом! 🎅</div>
+  <div class="topbar">
+    <h1>Запись на практические работы</h1>
+    <button class="pbtn" id="profileBtn" type="button" hidden aria-label="Профиль"></button>
+  </div>
+  <div class="ny">С 2027 годом! 🎅</div>
   <p class="sub">Введите фамилию и нажмите «Подтвердить», затем выберите предмет, практическую, номер задания и очередь выступления.</p>
 
   <div class="msg" id="cfgMsg" hidden></div>
@@ -114,7 +182,7 @@ h1{text-shadow:0 1px 0 rgba(255,255,255,.4)}
         <h2 id="slotsTitle" style="margin:0"></h2>
         <button class="btn" id="relock" type="button" hidden>🔒 Закрыть</button>
       </div>
-      <p class="muted">Каждую очередь может занять только один человек. Красные уже заняты. Под номером написаны фамилия и номер задачи.</p>
+      <p class="muted">Каждую очередь может занять только один человек. Занятые очереди недоступны. Под номером написаны фамилия и номер задачи.</p>
       <div class="msg" id="msg" hidden></div>
       <div class="mine-box" id="mineBox"></div>
       <div class="grid wide" id="slots"></div>
@@ -126,21 +194,41 @@ h1{text-shadow:0 1px 0 rgba(255,255,255,.4)}
     </div>
     </div>
   </div>
+  <div class="hint" id="hint">Сначала введите фамилию и нажмите «Подтвердить».</div>
 
-  <div class="modal" id="modal" hidden>
-    <div class="mbox">
-      <h3 id="mTitle">Введите пароль</h3>
-      <p class="muted" id="mSub"></p>
-      <input type="text" id="pw" inputmode="numeric" autocomplete="off" placeholder="Пароль" style="-webkit-text-security:disc">
-      <p class="muted err" id="pwErr" style="margin:8px 0 0" hidden>Неверный пароль.</p>
-      <div class="btns" style="margin-top:12px">
-        <button class="btn pri" id="pwOk" type="button">Подтвердить</button>
-        <button class="btn" id="pwCancel" type="button">Отмена</button>
-      </div>
+  <section class="card" id="unmarkCard" hidden>
+    <h2>Снять отметку «Рассказана»</h2>
+    <p class="muted">Отметка «Рассказана» снимается только по специальному коду.</p>
+    <select id="unSel"></select>
+    <div class="row" style="margin-top:8px">
+      <input type="text" id="unCode" inputmode="numeric" autocomplete="off" placeholder="Код" style="-webkit-text-security:disc">
+      <button class="btn" id="unBtn" type="button">Снять</button>
+    </div>
+    <p class="muted" id="unMsg" style="margin:8px 0 0" hidden></p>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in">
+    <div class="stabs" id="stabs"></div>
+    <section class="card" id="pHead"></section>
+    <div id="pBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox">
+    <h3 id="mTitle">Введите пароль</h3>
+    <p class="muted" id="mSub"></p>
+    <input type="text" id="pw" inputmode="numeric" autocomplete="off" placeholder="Пароль" style="-webkit-text-security:disc">
+    <p class="muted err" id="pwErr" style="margin:8px 0 0" hidden>Неверный пароль.</p>
+    <div class="btns" style="margin-top:12px">
+      <button class="btn pri" id="pwOk" type="button">Подтвердить</button>
+      <button class="btn" id="pwCancel" type="button">Отмена</button>
     </div>
   </div>
-  <div class="hint" id="hint">Сначала введите фамилию и нажмите «Подтвердить».</div>
-</main>
+</div>
+<div class="toast" id="toast" hidden></div>
 
 <script>
 (function(){
@@ -149,6 +237,7 @@ h1{text-shadow:0 1px 0 rgba(255,255,255,.4)}
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var dark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)");
   var w = 0, h = 0, flakes = [];
+  function on(){ return document.documentElement.getAttribute("data-skin") === "ny"; }
   function size(){
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = window.innerWidth; h = window.innerHeight;
@@ -167,6 +256,7 @@ h1{text-shadow:0 1px 0 rgba(255,255,255,.4)}
   }
   function draw(){
     ctx.clearRect(0,0,w,h);
+    if (!on()) return;
     var night = dark && dark.matches;
     ctx.fillStyle = "rgba(255,255,255," + (night ? .85 : .95) + ")";
     ctx.strokeStyle = night ? "rgba(255,255,255,0)" : "rgba(110,140,200,.45)";
@@ -185,14 +275,15 @@ h1{text-shadow:0 1px 0 rgba(255,255,255,.4)}
     }
   }
   function loop(){
-    if (!document.hidden){ step(); draw(); }
+    if (!document.hidden && on()){ step(); draw(); }
     requestAnimationFrame(loop);
   }
   init(); draw();
   window.addEventListener("resize", function(){ init(); draw(); });
-  if (!reduce) requestAnimationFrame(loop);
+  if (!reduce) requestAnimationFrame(loop); else setInterval(draw, 1500);
 })();
 </script>
+
 <script type="module">
 const FB_APP = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 const FB_FS = "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -220,13 +311,48 @@ const SUBJECTS = [
 ];
 const MAX_TASK = 40;
 const MAX_ORDER = 40;
+const UNMARK_CODE = "6767";
+
+/* ===== Косметика: уровень = число заданий с отметкой «Рассказана». Каждый уровень даёт СЕТ из подходящих друг к другу предметов ===== */
+const ICONS = ["🦊", "🐙", "🚀", "🐲", "🍀"];
+const SETS = [
+  {id:"def", name:"Старт", lvl:0, emoji:"⭐", icon:"background:var(--soft);border:2px solid var(--line)", nameCss:"", slot:{bg:"",fg:""}, task:{bg:"",fg:""}, sw:"linear-gradient(135deg,#f6f7fb,#3b5bdb)"},
+  {id:"ny", name:"Новогодний", lvl:1, emoji:"🎄", icon:"background:linear-gradient(135deg,#eaf6ff,#9fd2ff);border:2px solid #5aa9e6", nameCss:"color:#c62828", slot:{bg:"#e6f2ff",fg:"#0f3557"}, task:{bg:"#ffe0e0",fg:"#8a1c1c"}, sw:"linear-gradient(135deg,#dcebff,#c62828)", until:new Date(2027,2,1), note:"до 28 февраля"},
+  {id:"mint", name:"Мята", lvl:1, emoji:"🌿", icon:"background:linear-gradient(135deg,#d9f5e6,#8fe0b5);border:2px solid #3dbb7e", nameCss:"color:#2e9e57", slot:{bg:"#d9f5e6",fg:"#14452a"}, task:{bg:"#e1f7b8",fg:"#2c4a00"}, sw:"linear-gradient(135deg,#d9ecd8,#2e7d4f)"},
+  {id:"sky", name:"Небо", lvl:2, emoji:"☁️", icon:"background:linear-gradient(135deg,#d6ecff,#8cc8ff);border:2px solid #3b8fe0", nameCss:"color:#2f6fed", slot:{bg:"#d6ecff",fg:"#0f3557"}, task:{bg:"#b9dcff",fg:"#0a2f55"}, sw:"linear-gradient(135deg,#d4e9ff,#2b7de9)"},
+  {id:"lavender", name:"Лаванда", lvl:3, emoji:"🔮", icon:"background:linear-gradient(135deg,#ece4ff,#b9a4f5);border:2px solid #8a6ad9", nameCss:"color:#8e44ad", slot:{bg:"#e8e0fb",fg:"#2e2160"}, task:{bg:"#d3c6f7",fg:"#2b1a5e"}, sw:"linear-gradient(135deg,#e4d9fb,#7a4fd6)"},
+  {id:"sunset", name:"Закат", lvl:4, emoji:"🌅", icon:"background:linear-gradient(135deg,#ffd9a0,#ff7a59);border:2px solid #e0562f", nameCss:"color:#e8590c", slot:{bg:"#ffe3cf",fg:"#5a2a0a"}, task:{bg:"#ffc9a0",fg:"#5a2200"}, sw:"linear-gradient(135deg,#ffd9c0,#d9480f)"},
+  {id:"gold", name:"Золото", lvl:5, emoji:"👑", icon:"background:radial-gradient(circle at 30% 30%,#fff3c4,#e3b94a);border:3px solid #b8860b", nameCss:"color:#c99a0a", slot:{bg:"#fff6bf",fg:"#4a3d00"}, task:{bg:"#ffe08a",fg:"#4a3000"}, sw:"linear-gradient(135deg,#ffefb0,#b8860b)"},
+  {id:"space", name:"Космос", lvl:6, emoji:"🪐", icon:"background:#0d1020;border:3px solid #00e5ff;box-shadow:0 0 12px #00e5ff", nameCss:"color:#00b8d9", slot:{bg:"linear-gradient(135deg,#1b2455,#3b1f6b)",fg:"#f2f0ff"}, task:{bg:"#2a2f55",fg:"#cfe8ff"}, sw:"linear-gradient(135deg,#090a1e,#6c5ce7)"},
+  {id:"rainbow", name:"Радуга", lvl:7, emoji:"🌈", icon:"background:conic-gradient(#e53935,#fbc02d,#43a047,#1e88e5,#8e24aa,#e53935);border:3px solid #fff", nameCss:"background:linear-gradient(90deg,#e53935,#fb8c00,#fbc02d,#43a047,#1e88e5,#8e24aa);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent", slot:{bg:"linear-gradient(90deg,#ffd0d0,#fff0b8,#cdf2d0,#cfe4ff,#e6d4ff)",fg:"#222"}, task:{bg:"linear-gradient(90deg,#ffb3b3,#ffe08a,#b6f0b9,#a9d4ff,#d3b8ff)",fg:"#222"}, sw:"linear-gradient(135deg,#ffe3e3,#fff3cf,#dcecff,#eadcff)"},
+  {id:"legend", name:"Легенда", lvl:8, emoji:"🏆", icon:"background:radial-gradient(circle at 30% 30%,#fff3c4,#d4a72c 60%,#7a5a00);border:3px solid #fff3c4;box-shadow:0 0 14px #ffd54a", nameCss:"background:linear-gradient(90deg,#ffe08a,#d4a72c,#fff3c4,#d4a72c);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent", slot:{bg:"linear-gradient(135deg,#2a1f00,#5a4300)",fg:"#ffe9a8"}, task:{bg:"#161200",fg:"#ffd54a"}, sw:"linear-gradient(135deg,#0c0a02,#e3b94a)"}
+];
+const nm0 = (s, a, b) => s.id === "def" ? a : s.name;
+const ICON_SKINS  = SETS.map(s => ({id:s.id, name:nm0(s,"Простая"), lvl:s.lvl, css:s.icon, until:s.until, note:s.note}));
+const NAME_COLORS = SETS.map(s => ({id:s.id, name:nm0(s,"Обычный"), lvl:s.lvl, css:s.nameCss, until:s.until, note:s.note}));
+const SLOT_BGS    = SETS.map(s => ({id:s.id, name:nm0(s,"Обычный"), lvl:s.lvl, bg:s.slot.bg, fg:s.slot.fg, until:s.until, note:s.note}));
+const TASK_BGS    = SETS.map(s => ({id:s.id, name:nm0(s,"Обычный"), lvl:s.lvl, bg:s.task.bg, fg:s.task.fg, until:s.until, note:s.note}));
+const SKINS       = SETS.map(s => ({id:s.id, name:nm0(s,"Классика"), lvl:s.lvl, sw:s.sw, until:s.until, note:s.note}));
+const CATS = [
+  {key:"iconSkin",  title:"Скин иконки",           list:ICON_SKINS},
+  {key:"nameColor", title:"Цвет фамилии",          list:NAME_COLORS},
+  {key:"slotBg",    title:"Фон места (очередь)",   list:SLOT_BGS},
+  {key:"taskBg",    title:"Фон задания (вопрос)",  list:TASK_BGS},
+  {key:"skin",      title:"Вид сайта",             list:SKINS}
+];
+const avail = o => !o.until || new Date() < o.until;
+const byId = (arr, id) => arr.find(x => x.id === id) || arr[0];
 
 const state = {surname:"", confirmed:false, subj:SUBJECTS[0].id, prac:1, task:null};
 try { state.surname = clean0(localStorage.getItem("surname") || ""); state.confirmed = state.surname.length >= 1; } catch(e){}
 function clean0(s){ return s.trim().replace(/\s+/g, " "); }
+let cachedSkin = "def";
+try { cachedSkin = localStorage.getItem("skin") || "def"; } catch(e){}
 
 let unsub = null, slots = {}, busy = false, msg = "", subKey = null;
 let unlocked = new Set();
+let profiles = {}, mySlots = [], loadedMine = false, unsubMine = null, prevLevel = null;
+let sheetOpen = false, sheetTab = "stats", decorMsg = "", leaders = [];
 const isOpenByDefault = (subj, prac) => subj === "economics" && prac <= 15;
 const isLocked = () => !isOpenByDefault(state.subj, state.prac) && !unlocked.has(state.subj + "_" + state.prac);
 const passwordFor = prac => String(prac) + "123";
@@ -235,9 +361,24 @@ const clean = s => s.trim().replace(/\s+/g, " ");
 const valid = () => state.confirmed && clean(state.surname).length >= 1;
 const ownerKey = () => clean(state.surname).toLowerCase().replace(/ё/g,"е").replace(/[\/.\s]+/g,"_");
 const subjObj = () => SUBJECTS.find(s => s.id === state.subj);
+const subjIdx = id => SUBJECTS.findIndex(s => s.id === id);
 const slotId = o => state.subj + "_" + state.prac + "_" + o;
 const taskLockId = t => state.subj + "_" + state.prac + "_t" + t;
 const lockId = () => state.subj + "_" + state.prac + "_" + ownerKey();
+
+const level = () => mySlots.filter(x => x.done).length;
+function myCos(){
+  const p = profiles[ownerKey()] || {};
+  return {icon:p.icon || ICONS[0], iconSkin:p.iconSkin || "def", nameColor:p.nameColor || "def",
+          slotBg:p.slotBg || "def", taskBg:p.taskBg || "def", skin:p.skin || cachedSkin};
+}
+function nextUnlock(){
+  const L = level();
+  const higher = SETS.filter(x => avail(x) && x.lvl > L);
+  if (!higher.length) return null;
+  const n = Math.min(...higher.map(x => x.lvl));
+  return {lvl:n, sets:higher.filter(x => x.lvl === n)};
+}
 
 function el(tag, cls, text, on){
   const e = document.createElement(tag);
@@ -251,7 +392,272 @@ function mineSlot(){
   for (const o in slots){ if (slots[o].owner === k) return slots[o]; }
   return null;
 }
+function avatar(icon, skinId, size){
+  const a = el("div","av", icon);
+  a.style.cssText = "--s:" + size + "px;" + byId(ICON_SKINS, skinId).css;
+  return a;
+}
+function nameNode(pr, name){
+  const w = el("span");
+  if (pr && pr.icon) w.appendChild(el("span", null, pr.icon + " "));
+  const n = el("span", null, name);
+  const nc = byId(NAME_COLORS, pr && pr.nameColor);
+  if (nc.css) n.style.cssText = nc.css;
+  w.appendChild(n);
+  return w;
+}
+function toast(t){
+  const e = document.getElementById("toast");
+  e.textContent = t; e.hidden = false;
+  clearTimeout(toast.t); toast.t = setTimeout(() => { e.hidden = true; }, 4500);
+}
 
+/* ===== Скин ===== */
+function applySkin(){
+  const sk = byId(SKINS, myCos().skin);
+  const ok = valid() && avail(sk) && (!loadedMine || level() >= sk.lvl);
+  const eff = ok ? sk.id : "def";
+  document.documentElement.setAttribute("data-skin", eff);
+  try{ localStorage.setItem("skin", eff); }catch(e){}
+}
+
+/* ===== Профиль ===== */
+async function saveProfile(patch){
+  if (!valid()) return;
+  const k = ownerKey(), nm = clean(state.surname);
+  profiles[k] = {...(profiles[k] || {}), ...patch, key:k, name:nm};
+  refreshAll();
+  if (!db) return;
+  try{
+    await runTransaction(db, async tx => {
+      const r = doc(db,"queue_profiles",k);
+      const s = await tx.get(r);
+      tx.set(r, {...(s.exists() ? s.data() : {}), ...patch, key:k, name:nm});
+    });
+  }catch(e){
+    decorMsg = "Не удалось сохранить оформление (" + (e && e.code || "ошибка") + "). Проверьте правила Firebase.";
+    renderSheet();
+  }
+}
+function sanitize(){
+  if (!loadedMine || !valid()) return;
+  const p = profiles[ownerKey()]; if (!p) return;
+  const L = level(), patch = {};
+  CATS.forEach(c => {
+    if (!p[c.key]) return;
+    const o = c.list.find(x => x.id === p[c.key]);
+    if (!o || L < o.lvl || !avail(o)) patch[c.key] = c.list[0].id;
+  });
+  if (Object.keys(patch).length) saveProfile(patch);
+}
+function afterMineChange(){
+  const L = level();
+  if (prevLevel !== null && L > prevLevel){
+    const got = SETS.filter(x => x.lvl === L && avail(x)).map(x => x.emoji + " " + x.name);
+    toast("🎉 Новый уровень: " + L + "!" + (got.length ? " Открыт сет: " + got.join(", ") + ". Загляните во вкладку «Сеты»." : ""));
+  }
+  prevLevel = L;
+  sanitize();
+  refreshAll();
+}
+function refreshAll(){
+  applySkin();
+  renderTopbar();
+  renderSlots();
+  renderFooter();
+  if (sheetOpen) renderSheet();
+}
+
+function renderTopbar(){
+  const b = document.getElementById("profileBtn");
+  b.hidden = !valid();
+  if (!valid()) return;
+  const c = myCos();
+  b.innerHTML = "";
+  b.appendChild(avatar(c.icon, c.iconSkin, 34));
+  b.appendChild(el("span", null, "Ур. " + level()));
+}
+
+/* ===== Панель профиля ===== */
+function openSheet(tab){
+  sheetOpen = true; sheetTab = tab || "stats"; decorMsg = "";
+  document.getElementById("sheet").hidden = false;
+  document.body.style.overflow = "hidden";
+  renderSheet();
+  document.getElementById("sheet").scrollTop = 0;
+}
+function closeSheet(){
+  sheetOpen = false;
+  document.getElementById("sheet").hidden = true;
+  document.body.style.overflow = "";
+}
+function renderSheet(){
+  if (!sheetOpen) return;
+  const tabs = document.getElementById("stabs"); tabs.innerHTML = "";
+  [["stats","📊 Статистика"],["decor","🎨 Декор"],["sets","🎁 Сеты"],["leaders","🏆 Лидеры"],["main","📚 Предметы и Задания"]].forEach(([id, t]) => {
+    tabs.appendChild(el("button", "tab" + (sheetTab === id ? " on" : ""), t, () => {
+      if (id === "main"){ closeSheet(); return; }
+      sheetTab = id; decorMsg = ""; renderSheet();
+    }));
+  });
+  tabs.appendChild(el("button","x","✕", closeSheet));
+
+  const c = myCos(), L = level(), nx = nextUnlock();
+  const head = document.getElementById("pHead"); head.innerHTML = "";
+  const top = el("div","phead");
+  top.appendChild(avatar(c.icon, c.iconSkin, 64));
+  const info = el("div"); info.style.flex = "1"; info.style.minWidth = "0";
+  const nm = el("div","pname"); nm.appendChild(nameNode({nameColor:c.nameColor}, clean(state.surname)));
+  info.appendChild(nm);
+  info.appendChild(el("div","plvl","Уровень знаний: " + L));
+  const bar = el("div","bar"); const fill = el("i"); fill.style.width = (nx ? Math.min(100, Math.round(L / nx.lvl * 100)) : 100) + "%";
+  bar.appendChild(fill); info.appendChild(bar);
+  info.appendChild(el("div","plvl", nx ? "До новых наград: ещё " + (nx.lvl - L) + " " + plural(nx.lvl - L) + " с отметкой «Рассказана»" : "Все награды открыты 🎉"));
+  top.appendChild(info);
+  head.appendChild(top);
+  const ic = el("div","icons");
+  ic.appendChild(el("span","plvl","Иконка:"));
+  ICONS.forEach(i => ic.appendChild(el("button","ic"+(c.icon===i?" on":""), i, () => saveProfile({icon:i}))));
+  head.appendChild(ic);
+
+  const body = document.getElementById("pBody"); body.innerHTML = "";
+  if (sheetTab === "stats") renderStats(body); else if (sheetTab === "decor") renderDecor(body); else if (sheetTab === "sets") renderSets(body); else renderLeaders(body);
+}
+function plural(n){ const a = n % 10, b = n % 100; if (a === 1 && b !== 11) return "задание"; if (a >= 2 && a <= 4 && !(b >= 12 && b <= 14)) return "задания"; return "заданий"; }
+
+function renderStats(body){
+  const L = level(), nx = nextUnlock();
+  const done = mySlots.filter(x => x.done).length;
+  const tiles = el("div","tiles");
+  [["Уровень", L],["Рассказано", done],["Записей", mySlots.length]].forEach(([t, v]) => {
+    const d = el("div","tile"); d.appendChild(el("b",null,String(v))); d.appendChild(el("span",null,t)); tiles.appendChild(d);
+  });
+  body.appendChild(tiles);
+
+  const c1 = el("section","card");
+  c1.appendChild(el("h2",null,"Как растёт уровень"));
+  c1.appendChild(el("p","muted","Каждое задание, отмеченное кнопкой «Рассказана», даёт +1 уровень. Каждый уровень открывает сет из подходящих друг к другу предметов (вкладка «Сеты»)."));
+  if (nx){
+    c1.appendChild(el("p",null,"Следующая награда — уровень " + nx.lvl + ":"));
+    const ul = el("ul","list");
+    nx.sets.forEach(x => ul.appendChild(el("li",null,x.emoji + " Сет «" + x.name + "»: иконка, цвет фамилии, фон места, фон задания и вид сайта в одном стиле")));
+    c1.appendChild(ul);
+  } else c1.appendChild(el("p",null,"Все награды уже открыты 🎉"));
+  body.appendChild(c1);
+
+  const c2 = el("section","card");
+  c2.appendChild(el("h2",null,"Мои записи"));
+  const list = [...mySlots].sort((a,b) => subjIdx(a.subj) - subjIdx(b.subj) || a.prac - b.prac);
+  if (!list.length) c2.appendChild(el("p","muted","Записей пока нет. Выберите предмет, практическую и очередь."));
+  else {
+    const ul = el("ul","list");
+    list.forEach(x => {
+      const s = SUBJECTS[subjIdx(x.subj)];
+      ul.appendChild(el("li",null,(s ? s.name : x.subj) + ", практическая " + x.prac + " — очередь №" + x.order + ", задача №" + x.task + (x.done ? " — ✓ Рассказана" : "")));
+    });
+    c2.appendChild(ul);
+  }
+  body.appendChild(c2);
+}
+
+function renderSets(body){
+  const cur = myCos(), L = level(), nm = clean(state.surname);
+  const intro = el("section","card");
+  intro.appendChild(el("h2",null,"Сеты"));
+  intro.appendChild(el("p","muted","Сет — это иконка, цвет фамилии, фон места, фон задания и вид сайта в одном стиле. Каждый уровень открывает новый сет. Выбрать можно сет текущего уровня или любого прошлого."));
+  if (decorMsg) intro.appendChild(el("div","msg", decorMsg));
+  body.appendChild(intro);
+  SETS.filter(avail).sort((a,b) => a.lvl - b.lvl).forEach(x => {
+    const locked = L < x.lvl;
+    const active = ["iconSkin","nameColor","slotBg","taskBg","skin"].every(k => cur[k] === x.id);
+    const card = el("section","card setcard" + (active ? " active" : "") + (locked ? " lock" : ""));
+    const sh = el("div","sh");
+    sh.appendChild(el("b",null,x.emoji + " " + (x.id === "def" ? "Старт" : x.name)));
+    sh.appendChild(el("span","plvl", x.lvl ? "Уровень " + x.lvl + (x.note ? " · " + x.note : "") : "Доступно сразу"));
+    card.appendChild(sh);
+    const pv = el("div","sprev");
+    pv.appendChild(avatar(cur.icon, x.id, 44));
+    const n = el("b", null, nm); if (x.nameCss) n.style.cssText = x.nameCss; pv.appendChild(n);
+    const sl = el("div","mini","№5"); sl.style.padding = "6px 12px"; sl.style.borderRadius = "8px"; sl.style.border = "1px solid var(--line)";
+    if (x.slot.bg){ sl.style.background = x.slot.bg; sl.style.color = x.slot.fg; }
+    pv.appendChild(sl);
+    const tk = el("div","mini","задача №7"); tk.style.padding = "4px 10px"; tk.style.borderRadius = "8px"; tk.style.fontSize = ".8rem"; tk.style.border = "1px solid var(--line)";
+    if (x.task.bg){ tk.style.background = x.task.bg; tk.style.color = x.task.fg; }
+    pv.appendChild(tk);
+    const swt = el("div"); swt.style.cssText = "width:46px;height:30px;border-radius:8px;border:1px solid var(--line);background:" + x.sw; pv.appendChild(swt);
+    card.appendChild(pv);
+    const b = el("button","btn" + (active || locked ? "" : " pri"), active ? "✓ Выбран" : locked ? "🔒 Нужен уровень " + x.lvl : "Выбрать сет", () => {
+      if (locked || active) return;
+      decorMsg = "Сет «" + (x.id === "def" ? "Старт" : x.name) + "» применён.";
+      saveProfile({iconSkin:x.id, nameColor:x.id, slotBg:x.id, taskBg:x.id, skin:x.id});
+    });
+    b.disabled = active || locked;
+    card.appendChild(b);
+    body.appendChild(card);
+  });
+}
+
+function renderLeaders(body){
+  const card = el("section","card");
+  card.appendChild(el("h2",null,"Лидеры"));
+  card.appendChild(el("p","muted","Рейтинг по уровню знаний: уровень равен числу заданий с отметкой «Рассказана»."));
+  const k = ownerKey();
+  if (!leaders.length){
+    card.appendChild(el("p",null,"Пока никто не набрал уровень. Отметьте своё задание «Рассказана», чтобы попасть в рейтинг."));
+    body.appendChild(card); return;
+  }
+  let rank = 0, prev = null, shown = 0, myRank = null, myCount = null;
+  leaders.forEach((x, i) => {
+    if (x.count !== prev){ rank = (prev === null) ? 1 : rank + 1; prev = x.count; }
+    x.rank = rank;
+    if (x.owner === k){ myRank = rank; myCount = x.count; }
+  });
+  leaders.slice(0, 20).forEach(x => {
+    const pr = profiles[x.owner] || {};
+    const row = el("div","lrow" + (x.owner === k ? " me" : ""));
+    row.appendChild(el("div","rk", x.rank === 1 ? "🥇" : x.rank === 2 ? "🥈" : x.rank === 3 ? "🥉" : String(x.rank)));
+    row.appendChild(avatar(pr.icon || ICONS[0], pr.iconSkin || "def", 34));
+    const ln = el("div","ln"); ln.appendChild(nameNode({nameColor:pr.nameColor}, x.name)); row.appendChild(ln);
+    row.appendChild(el("div","lv","Ур. " + x.count));
+    card.appendChild(row);
+    shown++;
+  });
+  if (myRank && myRank > 20) card.appendChild(el("p","muted","Ваше место: " + myRank + " (уровень " + myCount + ")")).style.marginTop = "10px";
+  if (!myRank) card.appendChild(el("p","muted","Вас пока нет в рейтинге: отметьте задание «Рассказана».")).style.marginTop = "10px";
+  body.appendChild(card);
+}
+
+function optSection(parent, title, items, curId, preview, onPick){
+  parent.appendChild(el("h3","dh",title));
+  const g = el("div","opts");
+  items.forEach(o => {
+    const locked = level() < o.lvl;
+    const b = el("button","opt"+(curId===o.id?" on":"")+(locked?" lock":""), null, () => {
+      if (locked){ decorMsg = "«" + o.name + "» откроется на уровне " + o.lvl + ". Сейчас у вас уровень " + level() + "."; renderSheet(); return; }
+      decorMsg = ""; onPick(o);
+    });
+    const pv = el("div","pv"); pv.appendChild(preview(o)); b.appendChild(pv);
+    b.appendChild(el("span",null,o.name));
+    b.appendChild(el("small",null, locked ? "🔒 Уровень " + o.lvl : (o.lvl ? "Уровень " + o.lvl : "Доступно сразу") + (o.note ? " · " + o.note : "")));
+    g.appendChild(b);
+  });
+  parent.appendChild(g);
+}
+function renderDecor(body){
+  const c = myCos(), nm = clean(state.surname);
+  const card = el("section","card");
+  card.appendChild(el("h2",null,"Декор"));
+  card.appendChild(el("p","muted","Здесь можно собрать своё сочетание из открытых предметов. Готовые наборы — во вкладке «Сеты». Цвета и фоны видят все в таблице очередей, вид сайта — только вы."));
+  if (decorMsg){ const m = el("div","msg", decorMsg); card.appendChild(m); }
+  optSection(card, "Скин иконки", ICON_SKINS.filter(avail), c.iconSkin, o => avatar(c.icon, o.id, 40), o => saveProfile({iconSkin:o.id}));
+  optSection(card, "Цвет фамилии", NAME_COLORS.filter(avail), c.nameColor, o => { const s = el("span",null,nm); if (o.css) s.style.cssText = o.css; return s; }, o => saveProfile({nameColor:o.id}));
+  optSection(card, "Фон места (очередь)", SLOT_BGS.filter(avail), c.slotBg, o => { const m = el("div","mini","№5"); if (o.bg){ m.style.background = o.bg; m.style.color = o.fg; } return m; }, o => saveProfile({slotBg:o.id}));
+  optSection(card, "Фон задания (вопрос)", TASK_BGS.filter(avail), c.taskBg, o => { const m = el("div","mini","задача №7"); m.style.fontSize = ".75rem"; if (o.bg){ m.style.background = o.bg; m.style.color = o.fg; } return m; }, o => saveProfile({taskBg:o.id}));
+  optSection(card, "Вид сайта", SKINS.filter(avail), c.skin, o => { const s = el("div","sw"); s.style.background = o.sw; return s; }, o => saveProfile({skin:o.id}));
+  body.appendChild(card);
+}
+
+/* ===== Подписки ===== */
 function subscribe(){
   if (unsub){ unsub(); unsub = null; }
   slots = {};
@@ -263,7 +669,38 @@ function subscribe(){
     slots = o; renderSlots();
   }, e => { msg = "Ошибка загрузки (" + (e.code || "?") + ")"; renderSlots(); });
 }
+function subscribeMine(){
+  if (unsubMine){ unsubMine(); unsubMine = null; }
+  mySlots = []; loadedMine = false; prevLevel = null;
+  if (!db || !valid()){ refreshAll(); return; }
+  unsubMine = onSnapshot(query(collection(db,"queue"), where("owner","==",ownerKey())), snap => {
+    const a = []; snap.forEach(d => a.push(d.data()));
+    mySlots = a; loadedMine = true; afterMineChange();
+  }, e => { setStatus("Не удалось загрузить ваш прогресс (" + (e.code || "?") + ")."); });
+}
+function watchProfiles(){
+  onSnapshot(collection(db,"queue_profiles"), snap => {
+    const m = {}; snap.forEach(d => { const x = d.data(); if (x && x.key) m[x.key] = x; });
+    profiles = m; sanitize(); refreshAll();
+  }, e => { setStatus("Оформление недоступно (" + (e.code || "?") + "). Обновите правила Firebase: нужна коллекция queue_profiles."); });
+}
+function watchLeaders(){
+  onSnapshot(query(collection(db,"queue"), where("done","==",true)), snap => {
+    const m = {};
+    snap.forEach(d => { const x = d.data(); const o = m[x.owner] || (m[x.owner] = {owner:x.owner, name:x.name, count:0}); o.count++; o.name = x.name; });
+    leaders = Object.values(m).sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, "ru"));
+    if (sheetOpen && sheetTab === "leaders") renderSheet();
+  }, e => { setStatus("Не удалось загрузить рейтинг (" + (e.code || "?") + ")."); });
+}
+function watchUnlocked(){
+  onSnapshot(collection(db,"queue_unlocked"), snap => {
+    const u = new Set();
+    snap.forEach(d => { const x = d.data(); u.add(x.subj + "_" + x.prac); });
+    unlocked = u; render();
+  }, e => { setStatus("Не удалось получить список открытых практических (" + (e.code || "?") + ")."); });
+}
 
+/* ===== Действия ===== */
 async function run(fn, okText){
   if (busy) return;
   if (isLocked()){ msg = "Практическая закрыта."; renderSlots(); return; }
@@ -284,7 +721,7 @@ function claim(o){
   if (!state.task){ msg = "Сначала выберите номер задания (шаг 3)."; renderSlots(); return; }
   const had = mineSlot();
   if (had && had.order === o){ msg = "Это уже ваша очередь."; renderSlots(); return; }
-  if (had && had.done){ msg = "Вы отметили, что уже рассказали. Чтобы перенести запись, сначала снимите отметку «Рассказана»."; renderSlots(); return; }
+  if (had && had.done){ msg = "Вы отметили, что уже рассказали, поэтому запись нельзя перенести. Отметка снимается только по коду внизу страницы."; renderSlots(); return; }
   if (had && !confirm("У вас уже есть очередь №" + had.order + ". Перенести запись на №" + o + "?")) return;
   run(async () => {
     await runTransaction(db, async tx => {
@@ -308,18 +745,18 @@ function claim(o){
   }, had ? "Готово: запись перенесена на очередь №" + o + " (задача №" + state.task + ")." : "Готово: очередь №" + o + ", задача №" + state.task + ".");
 }
 
-function toggleDone(){
+function markDone(){
   const m = mineSlot();
-  if (!m) return;
-  const v = !m.done;
+  if (!m || m.done) return;
+  if (!confirm("Отметить «Рассказана»? Это даст +1 уровень. Снять отметку потом можно будет только по коду внизу страницы.")) return;
   run(async () => {
     await runTransaction(db, async tx => {
       const sRef = doc(db,"queue",slotId(m.order));
       const s = await tx.get(sRef);
       if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
-      tx.update(sRef, {done:v});
+      tx.update(sRef, {done:true});
     });
-  }, v ? "Отмечено: вы рассказали (очередь №" + m.order + ")." : "Отметка «Рассказана» снята.");
+  }, "Отмечено: «Рассказана» (очередь №" + m.order + ").");
 }
 
 function changeTask(){
@@ -358,6 +795,56 @@ function release(){
   }, "Очередь №" + m.order + " освобождена.");
 }
 
+/* ===== Снятие отметки по коду (внизу сайта) ===== */
+function doneList(){
+  return mySlots.filter(x => x.done).sort((a,b) => subjIdx(a.subj) - subjIdx(b.subj) || a.prac - b.prac);
+}
+function renderFooter(){
+  const card = document.getElementById("unmarkCard");
+  card.hidden = !valid();
+  if (!valid()) return;
+  const sel = document.getElementById("unSel");
+  const prev = sel.value;
+  sel.innerHTML = "";
+  const list = doneList();
+  if (!list.length){
+    const o = el("option", null, "Нет заданий с отметкой «Рассказана»"); o.value = ""; sel.appendChild(o);
+    sel.disabled = true;
+  } else {
+    sel.disabled = false;
+    list.forEach((x, i) => {
+      const s = SUBJECTS[subjIdx(x.subj)];
+      const o = el("option", null, (s ? s.name : x.subj) + ", практическая " + x.prac + " — очередь №" + x.order);
+      o.value = x.subj + "_" + x.prac + "_" + x.order; sel.appendChild(o);
+    });
+    if (prev) sel.value = prev;
+  }
+  document.getElementById("unBtn").disabled = !list.length;
+}
+async function unmark(){
+  const m = document.getElementById("unMsg");
+  const show = t => { m.textContent = t; m.hidden = !t; };
+  const sel = document.getElementById("unSel");
+  const codeEl = document.getElementById("unCode");
+  const entry = doneList().find(x => (x.subj + "_" + x.prac + "_" + x.order) === sel.value);
+  if (!entry){ show("Нечего снимать."); return; }
+  if (codeEl.value.trim() !== UNMARK_CODE){ show("Неверный код."); return; }
+  if (!db){ show("Нет связи с базой данных. Обновите страницу."); return; }
+  try{
+    await runTransaction(db, async tx => {
+      const sRef = doc(db,"queue", entry.subj + "_" + entry.prac + "_" + entry.order);
+      const s = await tx.get(sRef);
+      if (!s.exists() || s.data().owner !== ownerKey()) throw new Error("notmine");
+      tx.update(sRef, {done:false});
+    });
+    codeEl.value = "";
+    show("Готово: отметка «Рассказана» снята. Уровень уменьшился.");
+  }catch(e){
+    show("Не удалось снять отметку (" + (e && e.code || e && e.message || "ошибка") + ").");
+  }
+}
+
+/* ===== Отрисовка ===== */
 function renderTasks(){
   const k = ownerKey();
   const taken = {};
@@ -388,16 +875,16 @@ function renderSlots(){
   const m = mineSlot();
   if (m){
     box.appendChild(el("p", null, "Ваша запись: очередь №" + m.order + ", задача №" + m.task + (m.done ? " — «Рассказана»." : ".")));
-    const bt = el("div","btns");
     if (m.done){
-      bt.appendChild(el("button","btn","Снять отметку «Рассказана»", toggleDone));
+      box.appendChild(el("p","muted","Отметка «Рассказана» снимается только по коду внизу страницы."));
     } else {
-      bt.appendChild(el("button","btn pri","Рассказана", toggleDone));
+      const bt = el("div","btns");
+      bt.appendChild(el("button","btn pri","Рассказана", markDone));
       if (state.task && state.task !== m.task) bt.appendChild(el("button","btn","Сменить задачу на №" + state.task, changeTask));
       bt.appendChild(el("button","btn dng","Освободить очередь", release));
+      box.appendChild(bt);
+      box.appendChild(el("p","muted","Чтобы перенести запись, выберите другую свободную очередь.")).style.marginTop = "8px";
     }
-    box.appendChild(bt);
-    if (!m.done) box.appendChild(el("p","muted","Чтобы перенести запись, выберите другую свободную очередь.")).style.marginTop = "8px";
   } else {
     box.appendChild(el("p", null, "У вас пока нет очереди на этой практической."));
   }
@@ -408,16 +895,23 @@ function renderSlots(){
   for (let o=1; o<=MAX_ORDER; o++){
     const x = slots[o];
     let cls = "slot", dis = false;
+    const pr = x ? (profiles[x.owner] || {}) : null;
+    const sb = pr ? byId(SLOT_BGS, pr.slotBg) : null;
+    const tb = pr ? byId(TASK_BGS, pr.taskBg) : null;
     if (x){
       if (x.owner === k) cls += " mine"; else { cls += x.done ? " done" : " taken"; dis = true; }
       if (x.done && x.owner === k) cls += " done";
+      if (sb && sb.bg) cls += " cust";
     }
     const b = el("button", cls, null, () => claim(o));
     b.disabled = dis || busy;
     b.appendChild(el("span","n",String(o)));
     if (x){
-      b.appendChild(el("small",null,x.name));
-      b.appendChild(el("small",null,"задача №" + x.task));
+      if (sb && sb.bg){ b.style.background = sb.bg; b.style.color = sb.fg; }
+      const nm = el("small","nm"); nm.appendChild(nameNode(pr, x.name)); b.appendChild(nm);
+      const tk = el("small", (tb && tb.bg) ? "chip" : null, "задача №" + x.task);
+      if (tb && tb.bg){ tk.style.background = tb.bg; tk.style.color = tb.fg; }
+      b.appendChild(tk);
       if (x.done) b.appendChild(el("small",null,"✓ Рассказана"));
     }
     grid.appendChild(b);
@@ -428,6 +922,7 @@ function render(){
   const ok = valid();
   document.getElementById("rest").hidden = !ok;
   document.getElementById("hint").hidden = ok;
+  applySkin(); renderTopbar(); renderFooter();
   if (!ok){ return; }
 
   const tabs = document.getElementById("tabs"); tabs.innerHTML = "";
@@ -454,31 +949,7 @@ function render(){
   document.getElementById("relock").hidden = locked || isOpenByDefault(state.subj, state.prac);
 }
 
-const inp = document.getElementById("surname");
-const btn = document.getElementById("confirmBtn");
-const err = document.getElementById("surErr");
-function lockUi(){
-  inp.disabled = state.confirmed;
-  btn.textContent = state.confirmed ? "Изменить" : "Подтвердить";
-}
-function onConfirm(){
-  if (state.confirmed){
-    state.confirmed = false; msg = ""; lockUi(); inp.focus(); render(); return;
-  }
-  const v = clean(inp.value);
-  if (v.length < 1){ err.hidden = false; return; }
-  err.hidden = true;
-  state.surname = v; state.confirmed = true; inp.value = v; msg = ""; state.task = null;
-  try{ localStorage.setItem("surname", v); }catch(e){}
-  lockUi(); render();
-}
-inp.value = state.surname;
-inp.addEventListener("input", () => { err.hidden = true; });
-inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); onConfirm(); } });
-btn.addEventListener("click", onConfirm);
-lockUi();
-render();
-
+/* ===== Пароль для практических ===== */
 let pwMode = "unlock";
 const modal = document.getElementById("modal");
 const pwInp = document.getElementById("pw");
@@ -515,13 +986,37 @@ document.getElementById("pwCancel").addEventListener("click", closeModal);
 pwInp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); submitPw(); } if (e.key === "Escape") closeModal(); });
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 
-function watchUnlocked(){
-  onSnapshot(collection(db,"queue_unlocked"), snap => {
-    const u = new Set();
-    snap.forEach(d => { const x = d.data(); u.add(x.subj + "_" + x.prac); });
-    unlocked = u; render();
-  }, e => { setStatus("Не удалось получить список открытых практических (" + (e.code || "?") + ")."); });
+/* ===== Фамилия ===== */
+const inp = document.getElementById("surname");
+const btn = document.getElementById("confirmBtn");
+const err = document.getElementById("surErr");
+function lockUi(){
+  inp.disabled = state.confirmed;
+  btn.textContent = state.confirmed ? "Изменить" : "Подтвердить";
 }
+function onConfirm(){
+  if (state.confirmed){
+    state.confirmed = false; msg = ""; closeSheet(); lockUi();
+    if (unsubMine){ unsubMine(); unsubMine = null; }
+    mySlots = []; loadedMine = false; prevLevel = null;
+    inp.focus(); render(); return;
+  }
+  const v = clean(inp.value);
+  if (v.length < 1){ err.hidden = false; return; }
+  err.hidden = true;
+  state.surname = v; state.confirmed = true; inp.value = v; msg = ""; state.task = null;
+  try{ localStorage.setItem("surname", v); }catch(e){}
+  lockUi(); render(); subscribeMine();
+}
+inp.value = state.surname;
+inp.addEventListener("input", () => { err.hidden = true; });
+inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); onConfirm(); } });
+btn.addEventListener("click", onConfirm);
+document.getElementById("profileBtn").addEventListener("click", () => openSheet("stats"));
+document.getElementById("unBtn").addEventListener("click", unmark);
+document.getElementById("unCode").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); unmark(); } });
+lockUi();
+render();
 
 async function initFb(){
   setStatus("Подключение к базе данных…");
@@ -532,7 +1027,10 @@ async function initFb(){
     db = F.getFirestore(A.initializeApp(firebaseConfig));
     setStatus("");
     watchUnlocked();
+    watchProfiles();
+    watchLeaders();
     subKey = null; render();
+    subscribeMine();
   }catch(e){
     setStatus("Не удалось подключиться к базе данных (" + ((e && e.message) || e) + "). Проверьте интернет и обновите страницу.");
   }
